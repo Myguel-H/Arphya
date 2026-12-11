@@ -24,28 +24,55 @@ revisado_em: PENDENTE DE REVISAO
 <body>
 
     <header>
-        <div class="logo-name">
-            <a href="/">
-                <img src="/static/arphya_logo.png" alt="Arphya">
-            </a>
+    <div class="logo-name">
+        <a href="/">
+            <img src="/static/arphya_logo.png" alt="Arphya">
+        </a>
+    </div>
+    <div class="header-actions">
+        <nav>
+            <ul class="menu">
+                <li><a href="/">Início</a></li>
+                <li><a href="/pages/publications.php">Publicações</a></li>
+                <li><a href="#">Tags</a></li>
+                <li><a href="/pages/timeline.php">Timeline</a></li>
+            </ul>
+        </nav>
+        <div class="search-container">
+            <form method="GET" action="/search.php">
+                <input type="text" name="search" placeholder="O que você quer saber?" class="search-input">
+                <label for="search" class="search-icon" title="Pesquisar">
+                    <button class="search-icon" type="submit"><img src="/static/search-icon.webp" alt="Search Icon"></button>
+                </label>
+            </form>
         </div>
-        <div class="header-actions">
-            <nav>
-                <ul class="menu">
-                    <li><a href="/">Início</a></li>
-                    <li><a href="/pages/publications.php">Publicações</a></li>
-                    <li><a href="/pages/timeline.php">Timeline</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+    </div>
+</header>
+
+<nav class="sumary">
+        <h3>Sumário</h3>
+        <ul>
+            <li><a href="#secao2">Resumo rápido</a></li>
+            <li><a href="#secao3">Antes de começar</a></li>
+            <li><a href="#secao4">Ao terminar, você vai entender</a></li>
+            <li><a href="#secao5">Analogia para iniciantes</a></li>
+            <li><a href="#secao6">Como o HTTP funciona passo a passo</a></li>
+            <li><a href="#secao7">Exemplo real</a></li>
+            <li><a href="#secao8">Erros comuns</a></li>
+            <li><a href="#secao9">Detalhes técnicos</a></li>
+            <li><a href="#secao10">Onde aprender e praticar</a></li>
+            <li><a href="#secao11">Glossário</a></li>
+            <li><a href="#secao12">Próximos passos</a></li>
+            <li><a href="#secao13">Referências</a></li>
+        </ul>
+    </nav>
 
     <main class="publi-content">
         <p style="font-size:0.9rem; color:#6b7280; margin:0 0 18px;">
             Publicado em 11/12/2026 às 11:55 (horário de Brasília) &middot; Nível: intermediário &middot; 12 min de leitura &middot; PENDENTE DE REVISÃO
         </p>
 
-        <h1>HTTP</h1>
+        <h2 id="secao1">HTTP</h1>
 
         <p style="font-size:1.15rem; line-height:1.7; color:#374151; margin:0 0 28px;">
             HTTP é o protocolo que faz o navegador pedir uma página e o servidor responder com o conteúdo. Ele está por trás de quase tudo que você abre no navegador, mesmo quando não percebe.
@@ -53,17 +80,17 @@ revisado_em: PENDENTE DE REVISAO
 
         <div class="content">
 
-            <h2>Resumo rápido</h2>
+            <h3 id="secao2">Resumo rápido</h3>
             <p>
                 HTTP é um protocolo de aplicação em modelo pedido-resposta: o cliente envia uma requisição e o servidor responde com uma resposta (FIELDING; NOTTINGHAM; RESCHKE, 2022). As mensagens são textuais na maioria dos casos e descrevem o que é pedido, o que é resposta e quais metadados acompanham isso. HTTP é stateless: cada pedido é tratado como independente, e qualquer contexto precisa ser carregado explicitamente, por exemplo por cookies. Ele roda normalmente sobre TCP, e o HTTPS é HTTP sobre uma conexão criptografada com TLS.
             </p>
 
-            <h2>Antes de começar</h2>
+            <h3 id="secao3">Antes de começar</h3>
             <p>
                 Nenhum pré-requisito é obrigatório. Se você já sabe o que é um site e como funciona um navegador, o conteúdo fica mais natural; se não sabe, a analogia abaixo abre o assunto.
             </p>
 
-            <h2>Ao terminar, você vai entender</h2>
+            <h3 id="secao4">Ao terminar, você vai entender</h3>
             <ul>
                 <li>O que é uma requisição e uma resposta, e quais partes compõem cada uma.</li>
                 <li>Por que HTTP é chamado de stateless e como cookies mudam isso na prática.</li>
@@ -71,7 +98,7 @@ revisado_em: PENDENTE DE REVISAO
                 <li>Como distinguir HTTP de HTTPS e por que a diferença é segurança.</li>
             </ul>
 
-            <h2>Analogia para iniciantes</h2>
+            <h3 id="secao5">Analogia para iniciantes</h3>
             <div class="publi-destaque">
                 <p>
                     Imagine um restaurante. Você olha o cardápio, faz um pedido e espera o prato ser trazido. O pedido é a requisição; o prato é a resposta. O garçom leva o pedido até a cozinha e traz o resultado de volta. Se você fizer outro pedido, é uma nova interação, a menos que algo carregue a informação da anterior.
@@ -81,7 +108,7 @@ revisado_em: PENDENTE DE REVISAO
                 </p>
             </div>
 
-            <h2>Como o HTTP funciona passo a passo</h2>
+            <h3 id="secao6">Como o HTTP funciona passo a passo</h3>
 
             <h3>Uma conversa de texto</h3>
             <p>
@@ -114,7 +141,7 @@ revisado_em: PENDENTE DE REVISAO
                 HTTP/1.0 e HTTP/1.1 trabalham com texto e conexões; HTTP/1.1 trouxe conexões persistentes e melhor uso da conexão. HTTP/2 trouxe um formato binário e multiplexação de vários pedidos sobre uma conexão. HTTP/3 usa QUIC, normalmente sobre UDP, para reduzir atrasos em certas situações. A ideia central é a mesma: pedido, resposta, cabeçalhos e corpo. A versão muda como os fatos são transportados e multiplexados, não a semântica do protocolo.
             </p>
 
-            <h2>Exemplo real</h2>
+            <h3 id="secao7">Exemplo real</h3>
 
             <div class="publi-destaque">
                 <img style="max-width: 1000px;" src="/conteudo/protocolos/img/http-flow.png"
@@ -139,7 +166,7 @@ Last-Modified: Fri, 11 Dec 2026 14:52:13 GMT
                 A primeira linha é a resposta: versão HTTP/1.0, código 200 (sucesso) e a frase OK. As linhas seguintes são cabeçalhos. A linha em branco separa os cabeçalhos do corpo, que é o HTML pedido. O <code>Content-Length</code> indica 61 bytes; o <code>Content-type</code> diz que o conteúdo é HTML. Note que este servidor local usou HTTP/1.0; muitos sites usam versões mais novas, mas a estrutura da mensagem se parece.
             </p>
 
-            <h2>Erros comuns</h2>
+            <h3 id="secao8">Erros comuns</h3>
             <ul>
                 <li><strong>Confundir HTTP com HTTPS.</strong> HTTP é o protocolo do pedido e da resposta; HTTPS é HTTP rodando sobre TLS, com a conexão criptografada e autenticada por certificado. HTTP, sozinho, não criptografa o conteúdo.</li>
                 <li><strong>Tratar 404 e 403 como a mesma coisa.</strong> 404 significa que o recurso não foi encontrado; 403 significa que o acesso é proibido, mesmo se o recurso existir.</li>
@@ -150,7 +177,7 @@ Last-Modified: Fri, 11 Dec 2026 14:52:13 GMT
 
             <!-- [FUTURO: pratica] -->
 
-            <h2>Detalhes técnicos</h2>
+            <h3 id="secao9">Detalhes técnicos</h3>
             <details>
                 <summary>Métodos, códigos de status e cabeçalhos</summary>
                 <p>
@@ -170,7 +197,7 @@ Last-Modified: Fri, 11 Dec 2026 14:52:13 GMT
                 </p>
             </details>
 
-            <h2>Onde aprender e praticar</h2>
+            <h3 id="secao10">Onde aprender e praticar</h3>
             <ul>
                 <li>MDN Web Docs. <em>Overview of HTTP</em>. Gratuito, em inglês, sem cadastro. Boa página para entender o modelo cliente-servidor, mensagens e versões.</li>
                 <li>MDN Web Docs. <em>HTTP response status codes</em>. Gratuito, em inglês, sem cadastro. Referência para códigos de status e o que significam.</li>
@@ -178,7 +205,7 @@ Last-Modified: Fri, 11 Dec 2026 14:52:13 GMT
 
             <!-- [FUTURO: quiz] -->
 
-            <h2>Glossário</h2>
+            <h3 id="secao11">Glossário</h3>
             <ul>
                 <li><strong>Requisição:</strong> mensagem enviada pelo cliente para o servidor, com método, caminho, cabeçalhos e, se houver, corpo.</li>
                 <li><strong>Resposta:</strong> mensagem enviada pelo servidor, com código de status, cabeçalhos e, se houver, corpo.</li>
@@ -189,14 +216,14 @@ Last-Modified: Fri, 11 Dec 2026 14:52:13 GMT
                 <li><strong>Cookie:</strong> pequeno dado definido pelo servidor e reenviado pelo cliente em pedidos futuros, usado para carregar contexto.</li>
             </ul>
 
-            <h2>Próximos passos</h2>
+            <h3 id="secao12">Próximos passos</h3>
             <ul>
                 <li><em>Em breve:</em> HTTPS, para entender como o HTTP fica criptografado.</li>
                 <li><em>Em breve:</em> IP, para entender como o pacote chega ao destino.</li>
                 <li><em>Em breve:</em> TCP, para entender a entrega confiável por baixo do HTTP.</li>
             </ul>
 
-            <h2>Referências</h2>
+            <h3 id="secao13">Referências</h3>
             <ul>
                 <li>FIELDING, R.; NOTTINGHAM, M.; RESCHKE, J. (eds.). <strong>HTTP Semantics</strong>. RFC 9110, Internet Engineering Task Force, junho de 2022. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc9110.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc9110.html</a>. Acesso em: 11 dez. 2026.</li>
             </ul>
@@ -213,11 +240,15 @@ Last-Modified: Fri, 11 Dec 2026 14:52:13 GMT
             <h3>Arphya</h3>
             <p>Conteúdo técnico gratuito e sem anúncios.</p>
         </div>
+        <div class="container-about">
+            <h3>Mapa do Site</h3>
+            <a href="/">Home</a>
+            <a href="/pages/publications.php">Publicações</a>
+            <a href="/pages/timeline.php">Timeline</a>
+        </div>
         <div>
             <p>Publicado em 11/12/2026 às 11:55 (horário de Brasília).<br>PENDENTE DE REVISÃO</p>
         </div>
-    </div>
-
-</body>
+    </div></body>
 
 </html>
