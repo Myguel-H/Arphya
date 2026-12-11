@@ -55,15 +55,16 @@ revisado_em: PENDENTE DE REVISAO
             <li><a href="#secao2">Resumo rápido</a></li>
             <li><a href="#secao3">Antes de começar</a></li>
             <li><a href="#secao4">Ao terminar, você vai entender</a></li>
-            <li><a href="#secao5">Analogia para iniciantes</a></li>
+            <li><a href="#secao5">O que é, de onde veio e por que</a></li>
             <li><a href="#secao6">Como o IP funciona passo a passo</a></li>
             <li><a href="#secao7">Exemplo real</a></li>
-            <li><a href="#secao8">Erros comuns</a></li>
-            <li><a href="#secao9">Detalhes técnicos</a></li>
+            <li><a href="#secao8">Detalhes técnicos</a></li>
+            <li><a href="#secao9">Comparação com protocolos relacionados</a></li>
             <li><a href="#secao10">Onde aprender e praticar</a></li>
-            <li><a href="#secao11">Glossário</a></li>
-            <li><a href="#secao12">Próximos passos</a></li>
-            <li><a href="#secao13">Referências</a></li>
+            <li><a href="#secao11">Conteúdo complementar</a></li>
+            <li><a href="#secao12">Glossário</a></li>
+            <li><a href="#secao13">Próximos passos</a></li>
+            <li><a href="#secao14">Referências</a></li>
         </ul>
     </nav>
 
@@ -87,7 +88,7 @@ revisado_em: PENDENTE DE REVISAO
 
             <h3 id="secao3">Antes de começar</h3>
             <p>
-                Nenhum pré-requisito é obrigatório. Uma noção de rede e de pacote ajuda, mas a analogia abaixo abre o assunto.
+                Nenhum pré-requisito é obrigatório. Uma noção de rede e de pacote ajuda; a seção "O que é, de onde veio e por que" abre o assunto.
             </p>
 
             <h3 id="secao4">Ao terminar, você vai entender</h3>
@@ -98,15 +99,23 @@ revisado_em: PENDENTE DE REVISAO
                 <li>A diferença entre melhor esforço e entrega confiável.</li>
             </ul>
 
-            <h3 id="secao5">Analogia para iniciantes</h3>
+            <h3 id="secao5">O que é, de onde veio e por que</h3>
+            <p>
+                <strong>O que é:</strong> IP é o protocolo da camada de internet que atribui endereços aos dispositivos e decide como um pacote vai para o próximo salto até o destino. Ele não garante entrega, ordem nem ausência de duplicatas; quem faz isso normalmente é um protocolo de transporte ou de aplicação que use o IP.
+            </p>
+            <p>
+                <strong>De onde veio e por que:</strong> o IP nasce com a pesquisa em redes de pacotes dos anos 1970. Vint Cerf e Bob Kahn descreveram, em 1974, um conjunto de protocolos para interligar redes diferentes; a versão IPv4 foi formalizada na RFC 791, em 1981, sob a coordenação da padronização na Internet Engineering Task Force (IETF). A necessidade era dar a cada host um endereço global e deixar os roteadores escolherem o próximo salto, sem que cada roteador precisasse conhecer o caminho completo. Com o crescimento de computadores e dispositivos, o espaço de 32 bits ficou insuficiente; o IPv6, com 128 bits, foi especificado a partir de 1995 (RFC 1883), atualizado em 1998 (RFC 2460) e consolidado em 2017 (RFC 8200). A alocação dos últimos grandes blocos de IPv4 pela IANA, em 2011, deixou claro que o esgotamento era real e não apenas projetado.
+            </p>
             <div class="publi-destaque">
-                <p>
-                    Imagine uma carta com endereço de destino. Você escreve o endereço, um operador de correio passa o pacote por estações até a cidade de destino, e cada estação usa a informação do endereço para escolher a próxima etapa. O endereço diz para onde; as estações decidem como chegar.
-                </p>
-                <p>
-                    <strong>Onde a analogia falha:</strong> o correio costuma ter rastreamento e um sistema de retorno; o IP não garante entrega, não avisa necessariamente sobre perda e não garante ordem. Também não existe um "carteiro único": os roteadores escolhem caminhos independentemente, e o caminho de ida pode ser diferente do de volta.
+                <img style="max-width: 1000px;" src="/conteudo/protocolos/img/ip-timeline.png"
+                    alt="Linha do tempo do IP, de 1974 a 2017, com a origem do protocolo e as especificações IPv4 e IPv6">
+                <p style="font-style: italic; font-size: 10px;">
+                    Figura 1 — Linha do tempo do IP: de 1974, com a proposta de Cerf e Kahn, ao IPv6 na RFC 8200, de 2017.
                 </p>
             </div>
+            <p>
+                A Figura 1 reúne as marcos da linha do tempo: o projeto de 1974, a formalização do IPv4 em 1981, o surgimento do IPv6 no meio dos anos 1990 e a especificação atual em 2017. As datas se referem às publicações das especificações, não ao instante em que cada tecnologia passou a ser usada em massa.
+            </p>
 
             <h3 id="secao6">Como o IP funciona passo a passo</h3>
 
@@ -154,18 +163,9 @@ revisado_em: PENDENTE DE REVISAO
                 O resultado mostra a rede 192.0.2.0/24, o broadcast .255 e 256 endereços no prefixo, incluindo os de rede e broadcast. No IPv6, o /64 deixa 64 bits para a parte de host, o que é comum em redes locais.
             </p>
 
-            <h3 id="secao8">Erros comuns</h3>
-            <ul>
-                <li><strong>Confundir IP com porta.</strong> IP identifica um dispositivo/rede no nível de internet; porta identifica um processo/serviço dentro de um host, em camada de transporte.</li>
-                <li><strong>Achar que IP garante entrega.</strong> IP é melhor esforço; perdas, reordenação e duplicatas podem acontecer.</li>
-                <li><strong>Confundir endereço público com privado.</strong> Privado é usado em redes locais; NAT pode traduzir para um público.</li>
-                <li><strong>Interpretar /24 errado.</strong> O prefixo indica bits de rede, não "24 hosts"; em IPv4, /24 tem 256 endereços no total, com reservas.</li>
-                <li><strong>Pensar que DHCP é o protocolo de endereço.</strong> DHCP distribui endereços e outros parâmetros; o endereço em si é do IP.</li>
-            </ul>
-
             <!-- [FUTURO: pratica] -->
 
-            <h3 id="secao9">Detalhes técnicos</h3>
+            <h3 id="secao8">Detalhes técnicos</h3>
             <details>
                 <summary>Cabeçalho IPv4, CIDR, IPv6 e NAT</summary>
                 <p>
@@ -182,15 +182,34 @@ revisado_em: PENDENTE DE REVISAO
                 </p>
             </details>
 
+            <h3 id="secao9">Comparação com protocolos relacionados</h3>
+            <ul>
+                <li><strong>IPv4 e IPv6:</strong> o IPv4 usa 32 bits e o IPv6, 128 bits. O IPv6 tem cabeçalho mais simples, não fragmenta por roteadores e permite configuração automática; a convergência depende de dual stack, tunelamento ou tradução.</li>
+                <li><strong>IP e ICMP:</strong> o ICMP é outro protocolo da camada de internet, usado para erros e diagnóstico (por exemplo, ping e traceroute). Ele não transporta a carga útil de uma aplicação; o IP continua encaminhando os pacotes.</li>
+                <li><strong>IP e tunelamento:</strong> um túnel encapsula um pacote IP dentro de outro, comum em VPNs. O protocolo interno continua sendo IP; o que muda é o caminho e o cabeçalho externo.</li>
+                <li><strong>IP e NAT:</strong> NAT não é um protocolo de roteamento; ele traduz endereços e portas entre redes privadas e públicas. Pode ajudar com a escassez de endereços, mas não substitui o roteamento nem elimina a necessidade de endereçamento.</li>
+            </ul>
+
             <h3 id="secao10">Onde aprender e praticar</h3>
             <ul>
                 <li>Cloudflare Learning. <em>What is an IP address?</em>. Gratuito, em inglês, sem cadastro. Explica endereços, IPv4/IPv6 e o papel do IP.</li>
                 <li>IANA. <em>IPv6 Special-Purpose Address Registry</em>. Gratuito, em inglês, sem cadastro. Referência oficial para espaços de endereços IPv6.</li>
             </ul>
+            <p>
+                <strong>Em diferentes plataformas.</strong> No Linux, <code>ip -brief addr</code> lista interfaces e endereços. No macOS, <code>ifconfig</code> mostra as interfaces e os endereços locais; no Windows, <code>ipconfig</code> e <code>Get-NetIPAddress</code> servem para o mesmo objetivo (VERIFICAR na sua versão do sistema).
+            </p>
+
+            <h3 id="secao11">Conteúdo complementar</h3>
+            <p>
+                Vídeo: <strong>IP Addresses and the Internet</strong>, com <strong>Richard Mortier</strong> no canal <strong>Computerphile</strong>, em inglês (13 min 32 s, publicado em 24/07/2013). Disponível em: <a href="https://www.youtube.com/watch?v=L6bDA5FK6gs" target="_blank" rel="noopener">https://www.youtube.com/watch?v=L6bDA5FK6gs</a>.
+            </p>
+            <p>
+                Documentos oficiais: <strong>RFC 791 — Internet Protocol</strong> (setembro de 1981), em <a href="https://www.rfc-editor.org/rfc/rfc791.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc791.html</a>; e <strong>RFC 8200 — Internet Protocol, Version 6 (IPv6) Specification</strong> (julho de 2017), em <a href="https://www.rfc-editor.org/rfc/rfc8200.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc8200.html</a>.
+            </p>
 
             <!-- [FUTURO: quiz] -->
 
-            <h3 id="secao11">Glossário</h3>
+            <h3 id="secao12">Glossário</h3>
             <ul>
                 <li><strong>IP:</strong> protocolo de endereçamento e roteamento na camada de internet.</li>
                 <li><strong>Pacote:</strong> unidade de dados carregada pelo IP, com cabeçalho e carga útil.</li>
@@ -201,13 +220,13 @@ revisado_em: PENDENTE DE REVISAO
                 <li><strong>NAT:</strong> tradução de endereços/portas entre redes.</li>
             </ul>
 
-            <h3 id="secao12">Próximos passos</h3>
+            <h3 id="secao13">Próximos passos</h3>
             <ul>
                 <li><em>Em breve:</em> TCP, para entender entrega confiável e ordenada.</li>
                 <li><em>Em breve:</em> UDP, para entender envio rápido sem garantia.</li>
             </ul>
 
-            <h3 id="secao13">Referências</h3>
+            <h3 id="secao14">Referências</h3>
             <ul>
                 <li>POSTEL, J. <strong>Internet Protocol</strong>. RFC 791, Internet Engineering Task Force, setembro de 1981. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc791.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc791.html</a>. Acesso em: 11 dez. 2026.</li>
                 <li>DEERING, R.; HINDEN, R. (eds.). <strong>Internet Protocol, Version 6 (IPv6) Specification</strong>. RFC 8200, Internet Engineering Task Force, julho de 2017. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc8200.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc8200.html</a>. Acesso em: 11 dez. 2026.</li>
