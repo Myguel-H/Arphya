@@ -65,11 +65,11 @@ revisado_em: PENDENTE DE REVISAO
                 <li><a href="conteudo/protocolos/tls.php">TLS</a> — criptografia e handshake em detalhe.</li>
                 <li><a href="conteudo/protocolos/ssh.php">SSH</a> — acesso remoto e canais seguros.</li>
                 <li><a href="conteudo/protocolos/sftp.php">SFTP</a> — transferência de arquivos sobre SSH.</li>
+                <li><a href="conteudo/protocolos/smtp.php">SMTP</a> — envio de e-mail entre servidores.</li>
             </ul>
 
             <h2>Em breve</h2>
             <ul>
-                <li>SMTP — envio de e-mail entre servidores.</li>
                 <li>IMAP — leitura e sincronização de e-mail no servidor.</li>
                 <li>POP3 — download de e-mail para o dispositivo local.</li>
                 <li>WebSockets — conexão aberta em tempo real.</li>
