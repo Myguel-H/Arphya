@@ -62,11 +62,11 @@ revisado_em: PENDENTE DE REVISAO
                 <li><a href="conteudo/protocolos/udp.php">UDP</a> — transporte sem conexão e sem garantias.</li>
                 <li><a href="conteudo/protocolos/dns.php">DNS</a> — resolução de nomes para registros.</li>
                 <li><a href="conteudo/protocolos/dhcp.php">DHCP</a> — distribuição automática de configuração de rede.</li>
+                <li><a href="conteudo/protocolos/tls.php">TLS</a> — criptografia e handshake em detalhe.</li>
             </ul>
 
             <h2>Em breve</h2>
             <ul>
-                <li>TLS — criptografia em detalhe (o HTTPS já usa TLS).</li>
                 <li>SSH — acesso remoto seguro.</li>
                 <li>SFTP — transferência de arquivos segura.</li>
                 <li>SMTP — envio de e-mail entre servidores.</li>
