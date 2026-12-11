@@ -55,15 +55,16 @@ revisado_em: PENDENTE DE REVISAO
             <li><a href="#secao2">Resumo rápido</a></li>
             <li><a href="#secao3">Antes de começar</a></li>
             <li><a href="#secao4">Ao terminar, você vai entender</a></li>
-            <li><a href="#secao5">Analogia para iniciantes</a></li>
+            <li><a href="#secao5">O que é, de onde veio e por que</a></li>
             <li><a href="#secao6">Como o TCP funciona passo a passo</a></li>
             <li><a href="#secao7">Exemplo real</a></li>
-            <li><a href="#secao8">Erros comuns</a></li>
-            <li><a href="#secao9">Detalhes técnicos</a></li>
+            <li><a href="#secao8">Detalhes técnicos</a></li>
+            <li><a href="#secao9">Comparação com protocolos relacionados</a></li>
             <li><a href="#secao10">Onde aprender e praticar</a></li>
-            <li><a href="#secao11">Glossário</a></li>
-            <li><a href="#secao12">Próximos passos</a></li>
-            <li><a href="#secao13">Referências</a></li>
+            <li><a href="#secao11">Conteúdo complementar</a></li>
+            <li><a href="#secao12">Glossário</a></li>
+            <li><a href="#secao13">Próximos passos</a></li>
+            <li><a href="#secao14">Referências</a></li>
         </ul>
     </nav>
 
@@ -94,15 +95,23 @@ revisado_em: PENDENTE DE REVISAO
                 <li>Quando TCP é uma boa escolha e quando não é.</li>
             </ul>
 
-            <h3 id="secao5">Analogia para iniciantes</h3>
+            <h3 id="secao5">O que é, de onde veio e por que</h3>
+            <p>
+                <strong>O que é:</strong> TCP é um protocolo de transporte orientado a conexão. Ele estabelece uma conexão antes de enviar dados, numera os segmentos, pede confirmações e retransmite o que não for confirmado, mantendo a ordem dos dados. É usado por HTTP/HTTPS, SSH, SMTP e outras aplicações que precisam de entrega confiável.
+            </p>
+            <p>
+                <strong>De onde veio e por que:</strong> o TCP foi criado para resolver um problema prático: levar dados de um programa a outro por uma rede que perde, corrompe e reordena pacotes. Vint Cerf e Bob Kahn descreveram o conjunto de protocolos em 1974; a RFC 793, de 1981, formaliza o TCP com o handshake, os números de sequência e as confirmações. A conexão antes dos dados existe para que os dois lados combinem estado antes de trocar conteúdo, e as confirmações existem porque o IP não garante entrega. Com a internet crescendo, o problema passou a ser o tráfego demais: em 1988, Van Jacobson propôs controle de congestionamento baseado em perdas; a RFC 5681, de 2009, formaliza essas ideias; e a RFC 9293, de 2022, reescreve a especificação atual do TCP.
+            </p>
             <div class="publi-destaque">
-                <p>
-                    Imagine uma ligação telefônica. As duas partes confiram que estão ouvindo, combinam um formato de fala e, se uma frase se perder, uma delas pede para repetir. A conversa tem ordem e a pontualidade importa. O TCP faz algo parecido com os dados: combina a conexão, confirma os pedaços e repete o que faltar.
-                </p>
-                <p>
-                    <strong>Onde a analogia falha:</strong> a telefonia tem uma pessoa do outro lado que entende a conversa; o TCP só transporta bytes. Ele não sabe se o conteúdo faz sentido, se a aplicação vai processar ou se o usuário quer aquela informação. Além disso, uma ligação pode cair por fora do controle do TCP; a confiabilidade é do protocolo de transporte, não garantia de tudo.
+                <img style="max-width: 1000px;" src="/conteudo/protocolos/img/tcp-timeline.png"
+                    alt="Linha do tempo do TCP, de 1974 a 2022, com a origem do protocolo, o controle de congestionamento e a RFC 9293">
+                <p style="font-style: italic; font-size: 10px;">
+                    Figura 1 — Linha do tempo do TCP: de 1974, com o trabalho de Cerf e Kahn, à especificação atual na RFC 9293, de 2022.
                 </p>
             </div>
+            <p>
+                A Figura 1 mostra as etapas que moldaram o TCP: a proposta de 1974, a formalização em 1981, a chegada do controle de congestionamento no fim dos anos 1980, a formalização dessa política em 2009 e a especificação atual em 2022. Ela não mostra o dia a dia da conexão; ela mostra por que o protocolo tem as ferramentas que ele tem.
+            </p>
 
             <h3 id="secao6">Como o TCP funciona passo a passo</h3>
 
@@ -144,18 +153,9 @@ Cliente recebeu eco: Arphya</code></pre>
                 O servidor aceitou a conexão, leu os bytes e devolveu o mesmo conteúdo. O cliente recebeu a resposta. O exemplo mostra a ideia de conexão e troca de dados; na prática, o TCP cuida da entrega confiável por baixo.
             </p>
 
-            <h3 id="secao8">Erros comuns</h3>
-            <ul>
-                <li><strong>Achar que TCP garante que a aplicação entendeu o dado.</strong> Ele garante transporte confiável e ordenado; a aplicação precisa ler, interpretar e responder.</li>
-                <li><strong>Confundir TCP com UDP.</strong> TCP é orientado a conexão e confiável; UDP é sem conexão e sem garantias. A escolha depende do uso.</li>
-                <li><strong>Achar que port e IP são a mesma coisa.</strong> IP identifica o host; porta identifica o serviço/processo dentro dele.</li>
-                <li><strong>Pensar que TCP é sempre melhor.</strong> TCP tem mais controle e overhead; em jogos ou vídeo ao vivo, UDP pode ser preferível.</li>
-                <li><strong>Tratar TIME_WAIT como falha.</strong> É um estado normal de fechamento; ele ajuda na consistência da conexão antiga.</li>
-            </ul>
-
             <!-- [FUTURO: pratica] -->
 
-            <h3 id="secao9">Detalhes técnicos</h3>
+            <h3 id="secao8">Detalhes técnicos</h3>
             <p>
                 <strong>Cabeçalho:</strong> ports de origem e destino, número de sequência, número de confirmação, offset do dado, flags (SYN, ACK, FIN, RST, PSH, URG), janela, checksum, ponteiro urgente e opções. O tamanho mínimo é 20 bytes, podendo crescer com opções.
             </p>
@@ -169,15 +169,34 @@ Cliente recebeu eco: Arphya</code></pre>
                 <strong>Relação com outras camadas:</strong> HTTP/2 e HTTP/3 usam transporte diferente; HTTP/2 usa TCP, enquanto HTTP/3 usa QUIC sobre UDP. Isso mostra que "web" não significa necessariamente TCP.
             </p>
 
+            <h3 id="secao9">Comparação com protocolos relacionados</h3>
+            <ul>
+                <li><strong>TCP e UDP:</strong> o TCP é orientado a conexão e confiável, com controle de fluxo e de congestionamento; o UDP é sem conexão e sem garantias. A escolha depende do requisito de ordem, integridade e latência.</li>
+                <li><strong>TCP e QUIC:</strong> o QUIC roda sobre UDP e traz própria confiabilidade, criptografia e multiplexação de fluxos. Ele evita a limitação do head-of-line do TCP e combina handshake e criptografia em uma etapa mais curta.</li>
+                <li><strong>TCP e SCTP:</strong> o SCTP é orientado a mensagens, com múltiplos fluxos e múltiplos endereços por associação; foi pensado para telemática e telefonia. O TCP trabalha com um fluxo de bytes único por conexão.</li>
+                <li><strong>TCP e HTTP/3:</strong> o HTTP/3 não usa TCP; ele usa QUIC. O HTTP/2 usa TCP. A camada de aplicação permanece a mesma, mas o transporte muda as garantias e o comportamento sob perda.</li>
+            </ul>
+
             <h3 id="secao10">Onde aprender e praticar</h3>
             <ul>
                 <li>MDN Web Docs. <em>TCP</em> (glossary). Gratuito, em inglês, sem cadastro. Visão geral do protocolo.</li>
                 <li>Cloudflare Learning. <em>What is TCP?</em>. Gratuito, em inglês, sem cadastro. Explica conexão, confiabilidade e uso.</li>
             </ul>
+            <p>
+                <strong>Em diferentes plataformas.</strong> No Linux, <code>ss -tn</code> lista conexões TCP com estado e portas. No macOS, <code>lsof -iTCP</code> mostra os sockets abertos; no Windows, <code>Get-NetTCPConnection</code> faz a mesma consulta em PowerShell (VERIFICAR na sua versão do sistema).
+            </p>
+
+            <h3 id="secao11">Conteúdo complementar</h3>
+            <p>
+                Vídeo: <strong>TCP a : Ensuring Your Data Gets There & in the Right Order!</strong>, do canal <strong>Computerphile</strong>, em inglês. Disponível em: <a href="https://www.youtube.com/watch?v=IADOV8UZO34" target="_blank" rel="noopener">https://www.youtube.com/watch?v=IADOV8UZO34</a>.
+            </p>
+            <p>
+                Documentos oficiais: <strong>RFC 9293 — Transmission Control Protocol (TCP)</strong> (setembro de 2022), em <a href="https://www.rfc-editor.org/rfc/rfc9293.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc9293.html</a>; e <strong>RFC 5681 — TCP Congestion Control</strong> (agosto de 2009), em <a href="https://www.rfc-editor.org/rfc/rfc5681.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc5681.html</a>.
+            </p>
 
             <!-- [FUTURO: quiz] -->
 
-            <h3 id="secao11">Glossário</h3>
+            <h3 id="secao12">Glossário</h3>
             <ul>
                 <li><strong>TCP:</strong> protocolo de transporte orientado a conexão e confiável.</li>
                 <li><strong>Segmento:</strong> unidade de dados do TCP.</li>
@@ -188,12 +207,12 @@ Cliente recebeu eco: Arphya</code></pre>
                 <li><strong>Porta:</strong> identificador de serviço/processo dentro do host.</li>
             </ul>
 
-            <h3 id="secao12">Próximos passos</h3>
+            <h3 id="secao13">Próximos passos</h3>
             <ul>
                 <li><em>Em breve:</em> UDP, para entender o transporte sem garantia.</li>
             </ul>
 
-            <h3 id="secao13">Referências</h3>
+            <h3 id="secao14">Referências</h3>
             <ul>
                 <li>EDDY, W.; MANKIN, A. (eds.). <strong>Transmission Control Protocol (TCP)</strong>. RFC 9293, Internet Engineering Task Force, setembro de 2022. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc9293.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc9293.html</a>. Acesso em: 11 dez. 2026.</li>
                 <li>FLOYD, S.; KÖPF, J.; GIDDINGS, J.; RAMAKRISHNAN, K.; MAHDAVI, R. <strong>TCP Congestion Control</strong>. RFC 5681, Internet Engineering Task Force, agosto de 2009. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc5681.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc5681.html</a>. Acesso em: 11 dez. 2026.</li>
