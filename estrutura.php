@@ -58,14 +58,14 @@ revisado_em: PENDENTE DE REVISAO
                 <li><a href="conteudo/protocolos/http.php">HTTP</a> — pedido e resposta na web.</li>
                 <li><a href="conteudo/protocolos/https.php">HTTPS</a> — HTTP sobre TLS, com certificado e canal cifrado.</li>
                 <li><a href="conteudo/protocolos/ip.php">IP</a> — endereçamento e roteamento de pacotes.</li>
+                <li><a href="conteudo/protocolos/tcp.php">TCP</a> — transporte orientado a conexão e confiável.</li>
+                <li><a href="conteudo/protocolos/udp.php">UDP</a> — transporte sem conexão e sem garantias.</li>
+                <li><a href="conteudo/protocolos/dns.php">DNS</a> — resolução de nomes para registros.</li>
+                <li><a href="conteudo/protocolos/dhcp.php">DHCP</a> — distribuição automática de configuração de rede.</li>
             </ul>
 
             <h2>Em breve</h2>
             <ul>
-                <li>TCP — entrega confiável e ordenada.</li>
-                <li>UDP — envio rápido sem garantia.</li>
-                <li>DNS — nomes para endereços IP.</li>
-                <li>DHCP — distribuição automática de endereços IP.</li>
                 <li>TLS — criptografia em detalhe (o HTTPS já usa TLS).</li>
                 <li>SSH — acesso remoto seguro.</li>
                 <li>SFTP — transferência de arquivos segura.</li>
