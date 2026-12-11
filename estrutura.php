@@ -57,11 +57,11 @@ revisado_em: PENDENTE DE REVISAO
             <ul>
                 <li><a href="conteudo/protocolos/http.php">HTTP</a> — pedido e resposta na web.</li>
                 <li><a href="conteudo/protocolos/https.php">HTTPS</a> — HTTP sobre TLS, com certificado e canal cifrado.</li>
+                <li><a href="conteudo/protocolos/ip.php">IP</a> — endereçamento e roteamento de pacotes.</li>
             </ul>
 
             <h2>Em breve</h2>
             <ul>
-                <li>IP — endereçamento e roteamento de pacotes.</li>
                 <li>TCP — entrega confiável e ordenada.</li>
                 <li>UDP — envio rápido sem garantia.</li>
                 <li>DNS — nomes para endereços IP.</li>

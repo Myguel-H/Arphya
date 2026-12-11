@@ -1,0 +1,209 @@
+<!--
+id: ip
+titulo: IP
+categoria: protocolos
+nivel: intermediario
+tempo_min: 12
+publicado_em: 2026-12-11 12:45 -03
+pre_requisitos: []
+proximos: [tcp, udp]
+tags: [ip, ipv4, ipv6, rede]
+revisado_em: PENDENTE DE REVISAO
+-->
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IP</title>
+    <link class="logo-title" rel="icon" href="/static/logohosthome.webp" type="img-icon">
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo-name">
+            <a href="/">
+                <img src="/static/arphya_logo.png" alt="Arphya">
+            </a>
+        </div>
+        <div class="header-actions">
+            <nav>
+                <ul class="menu">
+                    <li><a href="/">Início</a></li>
+                    <li><a href="/pages/publications.php">Publicações</a></li>
+                    <li><a href="/pages/timeline.php">Timeline</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="publi-content">
+        <p style="font-size:0.9rem; color:#6b7280; margin:0 0 18px;">
+            Publicado em 11/12/2026 às 12:45 (horário de Brasília) &middot; Nível: intermediário &middot; 12 min de leitura &middot; PENDENTE DE REVISÃO
+        </p>
+
+        <h1>IP</h1>
+
+        <p style="font-size:1.15rem; line-height:1.7; color:#374151; margin:0 0 28px;">
+            IP é o protocolo da camada de internet que dá endereço aos dispositivos e ajuda a rotear pacotes até o destino. Ele entrega com melhor esforço: não garante entrega, ordem ou ausência de duplicatas.
+        </p>
+
+        <div class="content">
+
+            <h2>Resumo rápido</h2>
+            <p>
+                IP funciona na camada de internet e divide o trabalho em endereçamento e roteamento. Um pacote IP tem um endereço de origem e um de destino; roteadores usam tabela de rotas para decidir para onde enviar o próximo salto (POSTEL, 1981; DEERING; HINDEN, 2017). IPv4 usa endereços de 32 bits e IPv6 de 128 bits. O protocolo não faz conexão prévia e não controla confiabilidade; isso é de camadas de transporte ou aplicação.
+            </p>
+
+            <h2>Antes de começar</h2>
+            <p>
+                Nenhum pré-requisito é obrigatório. Uma noção de rede e de pacote ajuda, mas a analogia abaixo abre o assunto.
+            </p>
+
+            <h2>Ao terminar, você vai entender</h2>
+            <ul>
+                <li>O que um endereço IP identifica e o que ele não identifica.</li>
+                <li>Como uma máscara ou prefixo separa rede e host.</li>
+                <li>Por que roteadores fazem escolhas salto a salto.</li>
+                <li>A diferença entre melhor esforço e entrega confiável.</li>
+            </ul>
+
+            <h2>Analogia para iniciantes</h2>
+            <div class="publi-destaque">
+                <p>
+                    Imagine uma carta com endereço de destino. Você escreve o endereço, um operador de correio passa o pacote por estações até a cidade de destino, e cada estação usa a informação do endereço para escolher a próxima etapa. O endereço diz para onde; as estações decidem como chegar.
+                </p>
+                <p>
+                    <strong>Onde a analogia falha:</strong> o correio costuma ter rastreamento e um sistema de retorno; o IP não garante entrega, não avisa necessariamente sobre perda e não garante ordem. Também não existe um "carteiro único": os roteadores escolhem caminhos independentemente, e o caminho de ida pode ser diferente do de volta.
+                </p>
+            </div>
+
+            <h2>Como o IP funciona passo a passo</h2>
+
+            <h3>Um pacote, não uma conversa</h3>
+            <p>
+                IP move unidades discretas chamadas pacotes. Cada pacote carrega um cabeçalho e uma carga útil. O cabeçalho traz endereços, informações de controle e o tipo do que vai na carga útil. Não há uma sessão aberta antes: cada pacote pode seguir um caminho diferente, e o destino remonta o conteúdo na ordem certa, se houver um protocolo de cima fazendo isso.
+            </p>
+
+            <h3>Endereços IPv4 e IPv6</h3>
+            <p>
+                IPv4 usa 32 bits, escrito em quatro partes decimais, como 192.0.2.10. IPv6 usa 128 bits, escrito em grupos hexadecimais, como 2001:db8::1. O maior número de endereços IPv4 é limitado; IPv6 amplia muito esse espaço. Endereços podem ser públicos, que aparecem na internet, ou privados, usados em redes locais; traduções como NAT permitem que vários dispositivos compartilhem um endereço público.
+            </p>
+
+            <h3>Rede e host: máscara e prefixo</h3>
+            <p>
+                Um endereço sozinho não mostra qual parte identifica a rede e qual identifica a máquina. A máscara ou o prefixo define essa divisão. Em 192.0.2.10/24, os 24 primeiros bits identificam a rede 192.0.2.0/24 e os 8 bits restantes identificam o host dentro dela. O endereço de broadcast da rede é 192.0.2.255; os endereços utilizáveis para hosts ficam entre 192.0.2.1 e 192.0.2.254, contando com as reservas de rede e broadcast.
+            </p>
+
+            <h3>Roteamento e TTL</h3>
+            <p>
+                Cada roteador olha o endereço de destino e sua tabela de rotas para escolher o próximo salto. O campo TTL (time to live) começa com um valor e é decrementado em cada salto; quando chega a zero, o pacote é descartado, evitando loops. Se o pacote for grande demais para um enlace, pode haver fragmentação; no IPv6, a fragmentação por roteadores é evitada, e a origem tende a ajustar o tamanho.
+            </p>
+
+            <h3>IPv6 em linhas gerais</h3>
+            <p>
+                IPv6 tem endereços maiores, um cabeçalho mais simples na visão geral e recursos de autenticação/integridade ligados ao IPsec, embora o IPsec não seja obrigatório em todos os usos. A maior parte da internet transita por IPv4 hoje, com IPv6 crescendo; a transição envolve dual stack, tunelamento e tradução, cada uma com custos e limites.
+            </p>
+
+            <h2>Exemplo real</h2>
+            <p>
+                Rodei um script pequeno com o módulo <code>ipaddress</code> do Python (3.11.2) usando endereços de documentação. A saída abaixo é real:
+            </p>
+            <pre><code>&gt;&gt;&gt; import ipaddress
+&gt;&gt;&gt; iface = ipaddress.ip_interface("192.0.2.10/24")
+&gt;&gt;&gt; iface.network
+IPv4Network('192.0.2.0/24')
+&gt;&gt;&gt; iface.network.broadcast_address
+IPv4Address('192.0.2.255')
+&gt;&gt;&gt; iface.network.num_addresses
+256
+&gt;&gt;&gt; ipv6 = ipaddress.ip_interface("2001:db8::1/64")
+&gt;&gt;&gt; ipv6.network
+IPv6Network('2001:db8::/64')</code></pre>
+            <p>
+                O resultado mostra a rede 192.0.2.0/24, o broadcast .255 e 256 endereços no prefixo, incluindo os de rede e broadcast. No IPv6, o /64 deixa 64 bits para a parte de host, o que é comum em redes locais.
+            </p>
+
+            <h2>Erros comuns</h2>
+            <ul>
+                <li><strong>Confundir IP com porta.</strong> IP identifica um dispositivo/rede no nível de internet; porta identifica um processo/serviço dentro de um host, em camada de transporte.</li>
+                <li><strong>Achar que IP garante entrega.</strong> IP é melhor esforço; perdas, reordenação e duplicatas podem acontecer.</li>
+                <li><strong>Confundir endereço público com privado.</strong> Privado é usado em redes locais; NAT pode traduzir para um público.</li>
+                <li><strong>Interpretar /24 errado.</strong> O prefixo indica bits de rede, não "24 hosts"; em IPv4, /24 tem 256 endereços no total, com reservas.</li>
+                <li><strong>Pensar que DHCP é o protocolo de endereço.</strong> DHCP distribui endereços e outros parâmetros; o endereço em si é do IP.</li>
+            </ul>
+
+            <!-- [FUTURO: pratica] -->
+
+            <h2>Detalhes técnicos</h2>
+            <details>
+                <summary>Cabeçalho IPv4, CIDR, IPv6 e NAT</summary>
+                <p>
+                    <strong>IPv4:</strong> o cabeçalho tem versão, comprimento do cabeçalho, serviço DSCP, comprimento total, identificação, flags e offset de fragmentação, TTL, protocolo, checksum do cabeçalho, endereços de origem e destino, e opções. O checksum verifica o cabeçalho, não a carga útil. Fragmentação ocorre quando um pacote excede o MTU do enlace.
+                </p>
+                <p>
+                    <strong>CIDR:</strong> o prefixo indica quantos bits são de rede. /24 em IPv4 corresponde a máscara 255.255.255.0; /0 é a internet inteira, e /32 é um único endereço. O número de endereços é 2^(32-prefixo); alguns são reservados para rede e broadcast, dependendo do contexto.
+                </p>
+                <p>
+                    <strong>IPv6:</strong> endereços de 128 bits, prefixo normalmente /64 em redes locais, cabeçalho fixo mais simples e extensões em cabeçalhos separados. A fragmentação por roteadores não é usada; a origem gerencia o tamanho. Endereços link-local, globalmente únicos e de teste são definidos em registros de endereços especiais.
+                </p>
+                <p>
+                    <strong>NAT e roteamento:</strong> NAT traduz endereços/portas entre redes privadas e públicas, o que pode quebrar alguns protocolos que embutem endereços. Roteamento usa prefixes e métricas; roteadores internos usam protocolos de roteamento, enquanto o gateway padrão aponta para o primeiro salto para fora da rede local.
+                </p>
+            </details>
+
+            <h2>Onde aprender e praticar</h2>
+            <ul>
+                <li>Cloudflare Learning. <em>What is an IP address?</em>. Gratuito, em inglês, sem cadastro. Explica endereços, IPv4/IPv6 e o papel do IP.</li>
+                <li>IANA. <em>IPv6 Special-Purpose Address Registry</em>. Gratuito, em inglês, sem cadastro. Referência oficial para espaços de endereços IPv6.</li>
+            </ul>
+
+            <!-- [FUTURO: quiz] -->
+
+            <h2>Glossário</h2>
+            <ul>
+                <li><strong>IP:</strong> protocolo de endereçamento e roteamento na camada de internet.</li>
+                <li><strong>Pacote:</strong> unidade de dados carregada pelo IP, com cabeçalho e carga útil.</li>
+                <li><strong>IPv4/IPv6:</strong> versões do IP com endereços de 32 e 128 bits.</li>
+                <li><strong>Prefixo/máscara:</strong> divisão entre bits de rede e bits de host.</li>
+                <li><strong>Roteador:</strong> dispositivo que encaminha pacotes entre redes.</li>
+                <li><strong>TTL:</strong> limite de saltos que evita loops.</li>
+                <li><strong>NAT:</strong> tradução de endereços/portas entre redes.</li>
+            </ul>
+
+            <h2>Próximos passos</h2>
+            <ul>
+                <li><em>Em breve:</em> TCP, para entender entrega confiável e ordenada.</li>
+                <li><em>Em breve:</em> UDP, para entender envio rápido sem garantia.</li>
+            </ul>
+
+            <h2>Referências</h2>
+            <ul>
+                <li>POSTEL, J. <strong>Internet Protocol</strong>. RFC 791, Internet Engineering Task Force, setembro de 1981. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc791.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc791.html</a>. Acesso em: 11 dez. 2026.</li>
+                <li>DEERING, R.; HINDEN, R. (eds.). <strong>Internet Protocol, Version 6 (IPv6) Specification</strong>. RFC 8200, Internet Engineering Task Force, julho de 2017. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc8200.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc8200.html</a>. Acesso em: 11 dez. 2026.</li>
+                <li>FULLER, V.; LI, T. <strong>Classless Inter-domain Routing (CIDR)</strong>. RFC 4632, Internet Engineering Task Force, julho de 2006. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc4632.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc4632.html</a>. Acesso em: 11 dez. 2026.</li>
+            </ul>
+
+            <p>Revisado em: PENDENTE DE REVISÃO</p>
+
+            <!-- [FUTURO: progresso] -->
+
+        </div>
+    </main>
+
+    <div class="footer-container">
+        <div class="container-about">
+            <h3>Arphya</h3>
+            <p>Conteúdo técnico gratuito e sem anúncios.</p>
+        </div>
+        <div>
+            <p>Publicado em 11/12/2026 às 12:45 (horário de Brasília).<br>PENDENTE DE REVISÃO</p>
+        </div>
+    </div>
+
+</body>
+
+</html>
