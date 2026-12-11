@@ -68,13 +68,11 @@ revisado_em: PENDENTE DE REVISAO
                 <li><a href="conteudo/protocolos/smtp.php">SMTP</a> — envio de e-mail entre servidores.</li>
                 <li><a href="conteudo/protocolos/imap.php">IMAP</a> — leitura e sincronização de e-mail no servidor.</li>
                 <li><a href="conteudo/protocolos/pop3.php">POP3</a> — download de e-mail para o dispositivo local.</li>
+                <li><a href="conteudo/protocolos/websockets.php">WebSockets</a> — conexão persistente em tempo real.</li>
+                <li><a href="conteudo/protocolos/ntp.php">NTP</a> — sincronização de horário.</li>
             </ul>
 
-            <h2>Em breve</h2>
-            <ul>
-                <li>WebSockets — conexão aberta em tempo real.</li>
-                <li>NTP — sincronização de horário.</li>
-            </ul>
+            <h2>Todos os itens da lista inicial estão publicados.</h2>
 
             <h2>Como usar esta lista</h2>
             <p>
