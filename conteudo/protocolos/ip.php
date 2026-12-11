@@ -24,28 +24,55 @@ revisado_em: PENDENTE DE REVISAO
 <body>
 
     <header>
-        <div class="logo-name">
-            <a href="/">
-                <img src="/static/arphya_logo.png" alt="Arphya">
-            </a>
+    <div class="logo-name">
+        <a href="/">
+            <img src="/static/arphya_logo.png" alt="Arphya">
+        </a>
+    </div>
+    <div class="header-actions">
+        <nav>
+            <ul class="menu">
+                <li><a href="/">Início</a></li>
+                <li><a href="/pages/publications.php">Publicações</a></li>
+                <li><a href="#">Tags</a></li>
+                <li><a href="/pages/timeline.php">Timeline</a></li>
+            </ul>
+        </nav>
+        <div class="search-container">
+            <form method="GET" action="/search.php">
+                <input type="text" name="search" placeholder="O que você quer saber?" class="search-input">
+                <label for="search" class="search-icon" title="Pesquisar">
+                    <button class="search-icon" type="submit"><img src="/static/search-icon.webp" alt="Search Icon"></button>
+                </label>
+            </form>
         </div>
-        <div class="header-actions">
-            <nav>
-                <ul class="menu">
-                    <li><a href="/">Início</a></li>
-                    <li><a href="/pages/publications.php">Publicações</a></li>
-                    <li><a href="/pages/timeline.php">Timeline</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+    </div>
+</header>
+
+<nav class="sumary">
+        <h3>Sumário</h3>
+        <ul>
+            <li><a href="#secao2">Resumo rápido</a></li>
+            <li><a href="#secao3">Antes de começar</a></li>
+            <li><a href="#secao4">Ao terminar, você vai entender</a></li>
+            <li><a href="#secao5">Analogia para iniciantes</a></li>
+            <li><a href="#secao6">Como o IP funciona passo a passo</a></li>
+            <li><a href="#secao7">Exemplo real</a></li>
+            <li><a href="#secao8">Erros comuns</a></li>
+            <li><a href="#secao9">Detalhes técnicos</a></li>
+            <li><a href="#secao10">Onde aprender e praticar</a></li>
+            <li><a href="#secao11">Glossário</a></li>
+            <li><a href="#secao12">Próximos passos</a></li>
+            <li><a href="#secao13">Referências</a></li>
+        </ul>
+    </nav>
 
     <main class="publi-content">
         <p style="font-size:0.9rem; color:#6b7280; margin:0 0 18px;">
             Publicado em 11/12/2026 às 12:45 (horário de Brasília) &middot; Nível: intermediário &middot; 12 min de leitura &middot; PENDENTE DE REVISÃO
         </p>
 
-        <h1>IP</h1>
+        <h2 id="secao1">IP</h1>
 
         <p style="font-size:1.15rem; line-height:1.7; color:#374151; margin:0 0 28px;">
             IP é o protocolo da camada de internet que dá endereço aos dispositivos e ajuda a rotear pacotes até o destino. Ele entrega com melhor esforço: não garante entrega, ordem ou ausência de duplicatas.
@@ -53,17 +80,17 @@ revisado_em: PENDENTE DE REVISAO
 
         <div class="content">
 
-            <h2>Resumo rápido</h2>
+            <h3 id="secao2">Resumo rápido</h3>
             <p>
                 IP funciona na camada de internet e divide o trabalho em endereçamento e roteamento. Um pacote IP tem um endereço de origem e um de destino; roteadores usam tabela de rotas para decidir para onde enviar o próximo salto (POSTEL, 1981; DEERING; HINDEN, 2017). IPv4 usa endereços de 32 bits e IPv6 de 128 bits. O protocolo não faz conexão prévia e não controla confiabilidade; isso é de camadas de transporte ou aplicação.
             </p>
 
-            <h2>Antes de começar</h2>
+            <h3 id="secao3">Antes de começar</h3>
             <p>
                 Nenhum pré-requisito é obrigatório. Uma noção de rede e de pacote ajuda, mas a analogia abaixo abre o assunto.
             </p>
 
-            <h2>Ao terminar, você vai entender</h2>
+            <h3 id="secao4">Ao terminar, você vai entender</h3>
             <ul>
                 <li>O que um endereço IP identifica e o que ele não identifica.</li>
                 <li>Como uma máscara ou prefixo separa rede e host.</li>
@@ -71,7 +98,7 @@ revisado_em: PENDENTE DE REVISAO
                 <li>A diferença entre melhor esforço e entrega confiável.</li>
             </ul>
 
-            <h2>Analogia para iniciantes</h2>
+            <h3 id="secao5">Analogia para iniciantes</h3>
             <div class="publi-destaque">
                 <p>
                     Imagine uma carta com endereço de destino. Você escreve o endereço, um operador de correio passa o pacote por estações até a cidade de destino, e cada estação usa a informação do endereço para escolher a próxima etapa. O endereço diz para onde; as estações decidem como chegar.
@@ -81,7 +108,7 @@ revisado_em: PENDENTE DE REVISAO
                 </p>
             </div>
 
-            <h2>Como o IP funciona passo a passo</h2>
+            <h3 id="secao6">Como o IP funciona passo a passo</h3>
 
             <h3>Um pacote, não uma conversa</h3>
             <p>
@@ -108,7 +135,7 @@ revisado_em: PENDENTE DE REVISAO
                 IPv6 tem endereços maiores, um cabeçalho mais simples na visão geral e recursos de autenticação/integridade ligados ao IPsec, embora o IPsec não seja obrigatório em todos os usos. A maior parte da internet transita por IPv4 hoje, com IPv6 crescendo; a transição envolve dual stack, tunelamento e tradução, cada uma com custos e limites.
             </p>
 
-            <h2>Exemplo real</h2>
+            <h3 id="secao7">Exemplo real</h3>
             <p>
                 Rodei uma sessão com o módulo <code>ipaddress</code> do Python (3.11.2) usando endereços de documentação. A saída abaixo é real:
             </p>
@@ -127,7 +154,7 @@ revisado_em: PENDENTE DE REVISAO
                 O resultado mostra a rede 192.0.2.0/24, o broadcast .255 e 256 endereços no prefixo, incluindo os de rede e broadcast. No IPv6, o /64 deixa 64 bits para a parte de host, o que é comum em redes locais.
             </p>
 
-            <h2>Erros comuns</h2>
+            <h3 id="secao8">Erros comuns</h3>
             <ul>
                 <li><strong>Confundir IP com porta.</strong> IP identifica um dispositivo/rede no nível de internet; porta identifica um processo/serviço dentro de um host, em camada de transporte.</li>
                 <li><strong>Achar que IP garante entrega.</strong> IP é melhor esforço; perdas, reordenação e duplicatas podem acontecer.</li>
@@ -138,7 +165,7 @@ revisado_em: PENDENTE DE REVISAO
 
             <!-- [FUTURO: pratica] -->
 
-            <h2>Detalhes técnicos</h2>
+            <h3 id="secao9">Detalhes técnicos</h3>
             <details>
                 <summary>Cabeçalho IPv4, CIDR, IPv6 e NAT</summary>
                 <p>
@@ -155,7 +182,7 @@ revisado_em: PENDENTE DE REVISAO
                 </p>
             </details>
 
-            <h2>Onde aprender e praticar</h2>
+            <h3 id="secao10">Onde aprender e praticar</h3>
             <ul>
                 <li>Cloudflare Learning. <em>What is an IP address?</em>. Gratuito, em inglês, sem cadastro. Explica endereços, IPv4/IPv6 e o papel do IP.</li>
                 <li>IANA. <em>IPv6 Special-Purpose Address Registry</em>. Gratuito, em inglês, sem cadastro. Referência oficial para espaços de endereços IPv6.</li>
@@ -163,7 +190,7 @@ revisado_em: PENDENTE DE REVISAO
 
             <!-- [FUTURO: quiz] -->
 
-            <h2>Glossário</h2>
+            <h3 id="secao11">Glossário</h3>
             <ul>
                 <li><strong>IP:</strong> protocolo de endereçamento e roteamento na camada de internet.</li>
                 <li><strong>Pacote:</strong> unidade de dados carregada pelo IP, com cabeçalho e carga útil.</li>
@@ -174,13 +201,13 @@ revisado_em: PENDENTE DE REVISAO
                 <li><strong>NAT:</strong> tradução de endereços/portas entre redes.</li>
             </ul>
 
-            <h2>Próximos passos</h2>
+            <h3 id="secao12">Próximos passos</h3>
             <ul>
                 <li><em>Em breve:</em> TCP, para entender entrega confiável e ordenada.</li>
                 <li><em>Em breve:</em> UDP, para entender envio rápido sem garantia.</li>
             </ul>
 
-            <h2>Referências</h2>
+            <h3 id="secao13">Referências</h3>
             <ul>
                 <li>POSTEL, J. <strong>Internet Protocol</strong>. RFC 791, Internet Engineering Task Force, setembro de 1981. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc791.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc791.html</a>. Acesso em: 11 dez. 2026.</li>
                 <li>DEERING, R.; HINDEN, R. (eds.). <strong>Internet Protocol, Version 6 (IPv6) Specification</strong>. RFC 8200, Internet Engineering Task Force, julho de 2017. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc8200.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc8200.html</a>. Acesso em: 11 dez. 2026.</li>
@@ -199,11 +226,15 @@ revisado_em: PENDENTE DE REVISAO
             <h3>Arphya</h3>
             <p>Conteúdo técnico gratuito e sem anúncios.</p>
         </div>
+        <div class="container-about">
+            <h3>Mapa do Site</h3>
+            <a href="/">Home</a>
+            <a href="/pages/publications.php">Publicações</a>
+            <a href="/pages/timeline.php">Timeline</a>
+        </div>
         <div>
             <p>Publicado em 11/12/2026 às 12:45 (horário de Brasília).<br>PENDENTE DE REVISÃO</p>
         </div>
-    </div>
-
-</body>
+    </div></body>
 
 </html>
