@@ -55,15 +55,17 @@ revisado_em: PENDENTE DE REVISAO
             <li><a href="#secao2">Resumo rápido</a></li>
             <li><a href="#secao3">Antes de começar</a></li>
             <li><a href="#secao4">Ao terminar, você vai entender</a></li>
-            <li><a href="#secao5">Analogia para iniciantes</a></li>
+            <li><a href="#secao5">O que é, de onde veio e por que</a></li>
             <li><a href="#secao6">Como o DNS funciona passo a passo</a></li>
             <li><a href="#secao7">Exemplo real</a></li>
-            <li><a href="#secao8">Erros comuns</a></li>
-            <li><a href="#secao9">Detalhes técnicos</a></li>
+            <li><a href="#secao8">Detalhes técnicos</a></li>
+            <li><a href="#secao9">Comparação com protocolos relacionados</a></li>
             <li><a href="#secao10">Onde aprender e praticar</a></li>
-            <li><a href="#secao11">Glossário</a></li>
-            <li><a href="#secao12">Próximos passos</a></li>
-            <li><a href="#secao13">Referências</a></li>
+            <li><a href="#secao11">Conteúdo complementar</a></li>
+            <li><a href="#secao12">Em diferentes plataformas</a></li>
+            <li><a href="#secao13">Glossário</a></li>
+            <li><a href="#secao14">Próximos passos</a></li>
+            <li><a href="#secao15">Referências</a></li>
         </ul>
     </nav>
 
@@ -88,19 +90,31 @@ revisado_em: PENDENTE DE REVISAO
 
             <h3 id="secao4">Ao terminar, você vai entender</h3>
             <ul>
-                <li>O que é um domínio, uma rótulo e um registro.</li>
+                <li>O que é um domínio, um rótulo e um registro.</li>
                 <li>Como a resolução passa por servidores recursivos e autoritativos.</li>
                 <li>Para que servem cache, TTL e os tipos de registro comuns.</li>
                 <li>Quando UDP, TCP ou DoH/DoT são usados.</li>
             </ul>
 
-            <h3 id="secao5">Analogia para iniciantes</h3>
+            <h3 id="secao5">O que é, de onde veio e por que</h3>
+            <p>
+                O DNS é uma base de dados distribuída e hierárquica que associa nomes a registros, como endereços IP, servidores de e-mail e textos. Um nome é dividido em rótulos separados por pontos; a raiz está no topo, seguida pelos domínios de nível superior e pelos subdomínios. Cada zona é responsabilidade dos servidores autoritativos dela, e os resolvers buscam a resposta por referências.
+            </p>
+            <p>
+                O DNS nasceu em 1983, quando Paul Mockapetris, no Information Sciences Institute (ISI) da University of Southern California, propôs o sistema depois de perceber os limites do HOSTS.TXT. Aquele arquivo era uma lista centralizada mantida no Network Information Center da SRI e distribuída para todos os hosts; ela crescia demais, ficava desatualizada com frequência e qualquer alteração passava pelo SRI durante o expediente. Jon Postel, seu supervisor no ISI, pediu a ele uma proposta de alternativa. A ideia era trocar o ponto único por uma estrutura hierárquica em que cada organização controla sua parte do nome.
+            </p>
+            <p>
+                Nos meses seguintes, Mockapetris publicou os RFCs 882 e 883, em novembro de 1983, separando conceitos e implementação; escreveu também o primeiro servidor, chamado Jeeves. Em novembro de 1987, os RFCs 1034 e 1035 substituíram os dois primeiros e consolidaram o modelo que ainda é base do DNS. O sistema existia para escalar a resolução de nomes sem depender de uma tabela central, e desde então passou por extensões como DNSSEC e DoH, que acrescentam autenticação e proteção da consulta.
+            </p>
+            <p>
+                A Figura 1 resume esses marcos. Ela não lista toda a história do DNS, apenas as publicações e as mudanças de estrutura que explicam por que o modelo atual funciona assim.
+            </p>
+
             <div class="publi-destaque">
-                <p>
-                    Imagine uma lista telefônica enorme e organizada por categorias. Você busca um nome, encontra o número e liga. A lista pode ter várias entradas para o mesmo nome, e uma cópia da página pode ficar um tempo atualizada. O DNS é parecido: nomes, registros e respostas cacheadas.
-                </p>
-                <p>
-                    <strong>Onde a analogia falha:</strong> a lista telefônica é geralmente centralizada e o número é único; o DNS é distribuído, hierárquico e pode devolver várias respostas ou uma resposta negativa. Também não existe um "guardião único" de toda a internet; há servidores root, de domínio e autoritativos, com cache em vários níveis.
+                <img style="max-width: 1000px;" src="/conteudo/protocolos/img/dns-historia.svg"
+                    alt="Linha do tempo do DNS com os marcos de 1983, 1987, 1999 e 2018">
+                <p style="font-style: italic; font-size: 10px;">
+                    Figura 1 — Linha do tempo do DNS, de 1983 a 2018.
                 </p>
             </div>
 
@@ -141,18 +155,9 @@ elliott.ns.cloudflare.com.</code></pre>
                 A consulta retornou dois endereços IPv4 para o nome e dois servidores autoritativos de nome. A existência de mais de um endereço mostra que um nome pode apontar para vários destinos; a escolha depende do cliente e do protocolo.
             </p>
 
-            <h3 id="secao8">Erros comuns</h3>
-            <ul>
-                <li><strong>Confundir DNS com IP.</strong> DNS traduz nomes; IP endereça e roteia pacotes.</li>
-                <li><strong>Achar que DNS é seguro por padrão.</strong> A confidencialidade/autenticação da consulta depende de DoH/DoT/TLS; a integridade dos dados depende de DNSSEC, quando usado.</li>
-                <li><strong>Esperar sempre um endereço único.</strong> Um nome pode ter vários registros e respostas diferentes conforme o cliente/local.</li>
-                <li><strong>Ignorar cache e TTL.</strong> A resposta pode vir de cache e não ser a mais recente.</li>
-                <li><strong>Confundir DNS com DHCP.</strong> DHCP distribui configuração de rede; DNS resolve nomes.</li>
-            </ul>
-
             <!-- [FUTURO: pratica] -->
 
-            <h3 id="secao9">Detalhes técnicos</h3>
+            <h3 id="secao8">Detalhes técnicos</h3>
             <p>
                 <strong>Hierarquia:</strong> raiz, domínios de nível superior, domínios e subdomínios. Os servidores root respondem com referências; os autoritativos respondem com os registros do domínio. A distribuição permite escala e tolerância.
             </p>
@@ -166,6 +171,13 @@ elliott.ns.cloudflare.com.</code></pre>
                 <strong>Fragmentação:</strong> respostas grandes podem exigir TCP ou divisão; o UDP pode fragmentar no IP, o que é costumado ser evitado. O detalhe depende do tamanho e da rede.
             </p>
 
+            <h3 id="secao9">Comparação com protocolos relacionados</h3>
+            <ul>
+                <li><strong>DNS e arquivo hosts:</strong> o arquivo hosts é uma tabela local e estática; o DNS é distribuído, hierárquico e atualizado por servidores. O hosts pode resolver um nome sem consultar servidores, mas não escala para a internet inteira.</li>
+                <li><strong>DNS e DHCP:</strong> o DHCP distribui endereço IP e opções de rede, incluindo os servidores DNS; o DNS resolve nomes a partir desses servidores. Um não substitui o outro: o DHCP pode entregar a configuração, e o DNS transforma nomes em registros.</li>
+                <li><strong>DNS e mDNS/LLMNR:</strong> o mDNS resolve nomes do tipo <code>.local</code> no link local sem servidor DNS, e o LLMNR faz algo parecido em redes Windows. São mecanismos locais; o DNS é o sistema global e hierárquico.</li>
+            </ul>
+
             <h3 id="secao10">Onde aprender e praticar</h3>
             <ul>
                 <li>MDN Web Docs. <em>DNS</em> (glossary). Gratuito, em inglês, sem cadastro. Visão geral.</li>
@@ -174,7 +186,22 @@ elliott.ns.cloudflare.com.</code></pre>
 
             <!-- [FUTURO: quiz] -->
 
-            <h3 id="secao11">Glossário</h3>
+            <h3 id="secao11">Conteúdo complementar</h3>
+            <p>
+                <strong>Vídeo:</strong> <em>What is DNS? (and how it makes the Internet work)</em> — NetworkChuck, inglês. <a href="https://www.youtube.com/watch?v=NiQTs9DbtW4" target="_blank" rel="noopener">https://www.youtube.com/watch?v=NiQTs9DbtW4</a>
+            </p>
+            <p>
+                <strong>Documentos oficiais:</strong> RFC 1035, <em>Domain Names - Implementation and Specification</em> (RFC Editor); RFC 2181, <em>Clarifications to the DNS Specification</em> (RFC Editor).
+            </p>
+
+            <h3 id="secao12">Em diferentes plataformas</h3>
+            <ul>
+                <li><strong>Linux:</strong> <code>dig exemplo.com +short</code> e <code>nslookup exemplo.com</code> funcionam neste ambiente; para um servidor específico, use <code>dig @1.1.1.1 exemplo.com +short</code>.</li>
+                <li><strong>macOS:</strong> <code>dig</code> é a ferramenta de consulta disponível no sistema; o <code>nslookup</code> também existe.</li>
+                <li><strong>Windows:</strong> <code>nslookup exemplo.com</code> é o comando equivalente já disponível no sistema.</li>
+            </ul>
+
+            <h3 id="secao13">Glossário</h3>
             <ul>
                 <li><strong>DNS:</strong> sistema de nomes que resolve nomes para registros.</li>
                 <li><strong>Domínio:</strong> nome hierárquico na internet.</li>
@@ -184,14 +211,18 @@ elliott.ns.cloudflare.com.</code></pre>
                 <li><strong>DNSSEC:</strong> conjunto de recursos para autenticar dados DNS.</li>
             </ul>
 
-            <h3 id="secao12">Próximos passos</h3>
+            <h3 id="secao14">Próximos passos</h3>
             <ul>
                 <li><em>Em breve:</em> DHCP, para entender distribuição de configuração de rede.</li>
             </ul>
 
-            <h3 id="secao13">Referências</h3>
+            <h3 id="secao15">Referências</h3>
             <ul>
                 <li>MOCKAPETRIS, P. <strong>Domain Names - Implementation and Specification</strong>. RFC 1035, Internet Engineering Task Force, novembro de 1987. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc1035.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc1035.html</a>. Acesso em: 11 dez. 2026.</li>
+                <li>MOCKAPETRIS, P. <strong>Domain Names - Concepts and Facilities</strong>. RFC 882, Internet Engineering Task Force, novembro de 1983. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc882.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc882.html</a>. Acesso em: 11 dez. 2026.</li>
+                <li>MOCKAPETRIS, P. <strong>Domain Names - Concepts and Facilities</strong>. RFC 1034, Internet Engineering Task Force, novembro de 1987. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc1034.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc1034.html</a>. Acesso em: 11 dez. 2026.</li>
+                <li>EASTLAKE, D. <strong>Domain Name System Security Extensions</strong>. RFC 2535, Internet Engineering Task Force, março de 1999. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc2535.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc2535.html</a>. Acesso em: 11 dez. 2026.</li>
+                <li>MCMANUS, P. <strong>DNS Queries over HTTPS (DoH)</strong>. RFC 8484, Internet Engineering Task Force, outubro de 2018. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc8484.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc8484.html</a>. Acesso em: 11 dez. 2026.</li>
                 <li>ELZ, R.; BUSH, R. <strong>Clarifications to the DNS Specification</strong>. RFC 2181, Internet Engineering Task Force, julho de 1997. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc2181.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc2181.html</a>. Acesso em: 11 dez. 2026.</li>
             </ul>
 
