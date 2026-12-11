@@ -55,15 +55,16 @@ revisado_em: PENDENTE DE REVISAO
             <li><a href="#secao2">Resumo rápido</a></li>
             <li><a href="#secao3">Antes de começar</a></li>
             <li><a href="#secao4">Ao terminar, você vai entender</a></li>
-            <li><a href="#secao5">Analogia para iniciantes</a></li>
+            <li><a href="#secao5">O que é, de onde veio e por que</a></li>
             <li><a href="#secao6">Como o HTTPS funciona passo a passo</a></li>
             <li><a href="#secao7">Exemplo real</a></li>
-            <li><a href="#secao8">Erros comuns</a></li>
-            <li><a href="#secao9">Detalhes técnicos</a></li>
+            <li><a href="#secao8">Detalhes técnicos</a></li>
+            <li><a href="#secao9">Comparação com protocolos relacionados</a></li>
             <li><a href="#secao10">Onde aprender e praticar</a></li>
-            <li><a href="#secao11">Glossário</a></li>
-            <li><a href="#secao12">Próximos passos</a></li>
-            <li><a href="#secao13">Referências</a></li>
+            <li><a href="#secao11">Conteúdo complementar</a></li>
+            <li><a href="#secao12">Glossário</a></li>
+            <li><a href="#secao13">Próximos passos</a></li>
+            <li><a href="#secao14">Referências</a></li>
         </ul>
     </nav>
 
@@ -98,15 +99,23 @@ revisado_em: PENDENTE DE REVISAO
                 <li>Por que erro de certificado não deve ser ignorado e o que é mixed content.</li>
             </ul>
 
-            <h3 id="secao5">Analogia para iniciantes</h3>
+            <h3 id="secao5">O que é, de onde veio e por que</h3>
+            <p>
+                <strong>O que é:</strong> HTTPS é o HTTP transmitido por uma conexão cifrada e autenticada com TLS. O TLS fica entre o HTTP e o transporte, normalmente o TCP, e protege os dados em trânsito contra leitura e alteração, além de verificar a identidade do servidor por um certificado. O pedido e a resposta continuam sendo os do HTTP; o que muda é o canal.
+            </p>
+            <p>
+                <strong>De onde veio e por que:</strong> o TLS tem origem no SSL, criado pela Netscape no meio dos anos 1990 para proteger a navegação. O crescimento do comércio eletrônico trouxe um problema concreto: dados como número de cartão circulavam em texto pela rede. O SSL 1.0, de 1994, era um produto interno e tinha falhas; o SSL 2.0 (1995) e o SSL 3.0 (1996) foram melhorando. Em 1996, a Internet Engineering Task Force (IETF) criou um grupo de trabalho para padronizar o protocolo, e em 1999 publicou o TLS 1.0 (RFC 2246), que herdou a base do SSL 3.0. O TLS 1.2 (RFC 5246, 2008) e o TLS 1.3 (RFC 8446, 2018) trouxeram handshake mais curto, cifras mais fortes e sigilo direto. O nome mudou de SSL para TLS quando a padronização passou para a IETF, para não ficar preso à empresa que havia criado o SSL.
+            </p>
             <div class="publi-destaque">
-                <p>
-                    Imagine uma carta dentro de um envelope lacrado, com um carimbo de autenticidade. O envelope impede que quem no meio caminho leia o conteúdo; o carimbo ajuda a mostrar que a carta veio do domínio esperado e não foi trocada no caminho. O TLS faz a parte do envelope e da verificação; o certificado é a prova de que o servidor pertence àquele endereço.
-                </p>
-                <p>
-                    <strong>Onde a analogia falha:</strong> o envelope protege o trajeto, mas não diz o que o remetente faz com as informações depois de abrir. Também não garante que o remetente é confiável ou que o conteúdo é correto. E a confiança no carimbo depende de quem emitiu a autenticação; no mundo digital, isso são as autoridades certificadoras e a corrente de certificados.
+                <img style="max-width: 1000px;" src="/conteudo/protocolos/img/https-timeline.png"
+                    alt="Linha do tempo do TLS e do HTTPS, de 1994 a 2018, com as versões SSL e TLS e as RFCs correspondentes">
+                <p style="font-style: italic; font-size: 10px;">
+                    Figura 1 — Linha do tempo do TLS e do HTTPS: do SSL 1.0, de 1994, ao TLS 1.3 (RFC 8446), de 2018.
                 </p>
             </div>
+            <p>
+                A Figura 1 mostra a sequência de versões e as especificações que as descreveram. Ela ajuda a enxergar que o HTTPS não é uma tecnologia nova de cada dia: a ideia de cifrar a conexão entre o navegador e o servidor se consolidou ao longo de mais de duas décadas, e cada versão corrige problemas e reduz atrasos.
+            </p>
 
             <h3 id="secao6">Como o HTTPS funciona passo a passo</h3>
 
@@ -144,12 +153,12 @@ revisado_em: PENDENTE DE REVISAO
                 <img style="max-width: 1000px;" src="/conteudo/protocolos/img/https-handshake.png"
                     alt="Handshake do TLS antes do tráfego HTTP">
                 <p style="font-style: italic; font-size: 10px;">
-                    Figura 1 — O handshake combina versão, cifras e certificado; o HTTP vai depois, dentro do canal cifrado.
+                    Figura 2 — O handshake combina versão, cifras e certificado; o HTTP vai depois, dentro do canal cifrado.
                 </p>
             </div>
 
             <p>
-                Rodei <code>curl -vI https://example.com</code> e <code>curl -sI https://example.com</code> neste ambiente (curl 7.88.1, OpenSSL 3.0.22). A saída abaixo é real, com as partes relevantes:
+                A Figura 2 mostra o handshake antes do tráfego HTTP. Rodei <code>curl -vI https://example.com</code> e <code>curl -sI https://example.com</code> neste ambiente (curl 7.88.1, OpenSSL 3.0.22). A saída abaixo é real, com as partes relevantes:
             </p>
             <pre><code>* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384
 * subject: CN=example.com
@@ -163,18 +172,9 @@ revisado_em: PENDENTE DE REVISAO
                 A linha <code>SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384</code> mostra a versão do TLS e a cifra usada. O <code>subject</code> é o nome do domínio; o <code>issuer</code> é a autoridade que emitiu o certificado. O <code>verify ok</code> indica que o cliente validou a corrente. Já <code>HTTP/2 200</code> é a resposta HTTP: sucesso, em HTTP/2. Os cabeçalhos seguintes descrevem o conteúdo e o servidor.
             </p>
 
-            <h3 id="secao8">Erros comuns</h3>
-            <ul>
-                <li><strong>Achar que HTTPS significa site confiável.</strong> HTTPS protege o canal; o conteúdo pode ser falsificado ou malicioso.</li>
-                <li><strong>Ignorar aviso de certificado.</strong> Certificado vencido, nome incompatível ou corrente inválida indica um problema de segurança; clicar em "continuar de qualquer forma" aumenta o risco.</li>
-                <li><strong>Achar que TLS é o mesmo que SSH.</strong> TLS protege conexões da web; SSH é outro protocolo para acesso remoto e transferência segura.</li>
-                <li><strong>Esquecer subrecursos.</strong> Uma página HTTPS com imagens ou scripts em HTTP tem mixed content e pode perder proteção parcialmente.</li>
-                <li><strong>Pensar que o redirecionamento HTTP para HTTPS resolve tudo.</strong> O primeiro pedido pode ser interceptado; HSTS e listas de pré-carregamento ajudam, mas têm limites.</li>
-            </ul>
-
             <!-- [FUTURO: pratica] -->
 
-            <h3 id="secao9">Detalhes técnicos</h3>
+            <h3 id="secao8">Detalhes técnicos</h3>
             <details>
                 <summary>TLS 1.3, certificados, cifras e HSTS</summary>
                 <p>
@@ -194,15 +194,34 @@ revisado_em: PENDENTE DE REVISAO
                 </p>
             </details>
 
+            <h3 id="secao9">Comparação com protocolos relacionados</h3>
+            <ul>
+                <li><strong>HTTPS e SSH:</strong> SSH é outro protocolo de acesso remoto e transferência de arquivos, com transporte e autenticação próprios. Não é "TLS sobre SSH": são protocolos distintos, embora ambos cifrem a comunicação.</li>
+                <li><strong>HTTPS e IPsec:</strong> o IPsec cifra no nível do IP, costumando ser usado em tunels entre redes; o TLS fica acima do transporte e é usado por aplicações como o HTTP. Podem coexistir, mas não são a mesma camada.</li>
+                <li><strong>HTTPS e QUIC:</strong> o HTTP/3 usa QUIC, que já incorpora TLS 1.3. Já o HTTPS com HTTP/2 usa TLS sobre TCP. A diferença principal é o transporte por trás do TLS.</li>
+                <li><strong>HTTPS e criptografia de conteúdo:</strong> HTTPS protege o trânsito, não o armazenamento. Dados salvos no servidor ou no dispositivo precisam de outra proteção, como criptografia em repouso e controle de acesso.</li>
+            </ul>
+
             <h3 id="secao10">Onde aprender e praticar</h3>
             <ul>
                 <li>MDN Web Docs. <em>Transport Layer Security (TLS)</em>. Gratuito, em inglês, sem cadastro. Explica confidencialidade, integridade, autenticação, handshake e mixed content.</li>
                 <li>MDN Web Docs. <em>Overview of HTTP</em>. Gratuito, em inglês, sem cadastro. Útil para lembrar o modelo pedido-resposta que o HTTPS protege.</li>
             </ul>
+            <p>
+                <strong>Em diferentes plataformas.</strong> <code>curl -vI https://exemplo.com</code> funciona em Linux, macOS e Windows; no Linux e no macOS, <code>openssl s_client -connect exemplo.com:443 -servername exemplo.com</code> mostra o certificado e a negociação. No Windows, use Git Bash ou WSL para o <code>openssl</code> (VERIFICAR na sua versão do sistema).
+            </p>
+
+            <h3 id="secao11">Conteúdo complementar</h3>
+            <p>
+                Vídeo: <strong>Transport Layer Security (TLS)</strong>, do canal <strong>Computerphile</strong>, em inglês (15 min 33 s, publicado em 23/10/2020). Disponível em: <a href="https://www.youtube.com/watch?v=0TLDTodL7Lc" target="_blank" rel="noopener">https://www.youtube.com/watch?v=0TLDTodL7Lc</a>.
+            </p>
+            <p>
+                Documentos oficiais: <strong>RFC 8446 — The Transport Layer Security (TLS) Protocol Version 1.3</strong> (agosto de 2018), em <a href="https://www.rfc-editor.org/rfc/rfc8446.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc8446.html</a>; e <strong>RFC 9110 — HTTP Semantics</strong> (junho de 2022), em <a href="https://www.rfc-editor.org/rfc/rfc9110.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc9110.html</a>.
+            </p>
 
             <!-- [FUTURO: quiz] -->
 
-            <h3 id="secao11">Glossário</h3>
+            <h3 id="secao12">Glossário</h3>
             <ul>
                 <li><strong>TLS:</strong> protocolo que criptografa e autentica uma conexão entre dois pontos.</li>
                 <li><strong>HTTPS:</strong> HTTP transmitido sobre TLS.</li>
@@ -213,14 +232,14 @@ revisado_em: PENDENTE DE REVISAO
                 <li><strong>Mixed content:</strong> conteúdo HTTP carregado por uma página HTTPS.</li>
             </ul>
 
-            <h3 id="secao12">Próximos passos</h3>
+            <h3 id="secao13">Próximos passos</h3>
             <ul>
                 <li><em>Em breve:</em> IP, para entender como o pacote chega ao destino.</li>
                 <li><em>Em breve:</em> TCP, para entender a entrega confiável por baixo do TLS.</li>
                 <li><em>Em breve:</em> UDP, para entender o transporte sem garantia.</li>
             </ul>
 
-            <h3 id="secao13">Referências</h3>
+            <h3 id="secao14">Referências</h3>
             <ul>
                 <li>FIELDING, R.; NOTTINGHAM, M.; RESCHKE, J. (eds.). <strong>HTTP Semantics</strong>. RFC 9110, Internet Engineering Task Force, junho de 2022. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc9110.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc9110.html</a>. Acesso em: 11 dez. 2026.</li>
                 <li>RESCORLA, E. (ed.). <strong>The Transport Layer Security (TLS) Protocol Version 1.3</strong>. RFC 8446, Internet Engineering Task Force, agosto de 2018. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc8446.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc8446.html</a>. Acesso em: 11 dez. 2026.</li>
