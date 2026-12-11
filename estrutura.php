@@ -63,11 +63,11 @@ revisado_em: PENDENTE DE REVISAO
                 <li><a href="conteudo/protocolos/dns.php">DNS</a> — resolução de nomes para registros.</li>
                 <li><a href="conteudo/protocolos/dhcp.php">DHCP</a> — distribuição automática de configuração de rede.</li>
                 <li><a href="conteudo/protocolos/tls.php">TLS</a> — criptografia e handshake em detalhe.</li>
+                <li><a href="conteudo/protocolos/ssh.php">SSH</a> — acesso remoto e canais seguros.</li>
             </ul>
 
             <h2>Em breve</h2>
             <ul>
-                <li>SSH — acesso remoto seguro.</li>
                 <li>SFTP — transferência de arquivos segura.</li>
                 <li>SMTP — envio de e-mail entre servidores.</li>
                 <li>IMAP — leitura e sincronização de e-mail no servidor.</li>
