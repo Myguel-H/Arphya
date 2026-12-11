@@ -55,15 +55,16 @@ revisado_em: PENDENTE DE REVISAO
             <li><a href="#secao2">Resumo rápido</a></li>
             <li><a href="#secao3">Antes de começar</a></li>
             <li><a href="#secao4">Ao terminar, você vai entender</a></li>
-            <li><a href="#secao5">Analogia para iniciantes</a></li>
+            <li><a href="#secao5">O que é, de onde veio e por que</a></li>
             <li><a href="#secao6">Como o POP3 funciona passo a passo</a></li>
             <li><a href="#secao7">Exemplo real</a></li>
-            <li><a href="#secao8">Erros comuns</a></li>
-            <li><a href="#secao9">Detalhes técnicos</a></li>
+            <li><a href="#secao8">Detalhes técnicos</a></li>
+            <li><a href="#secao9">Comparação com protocolos relacionados</a></li>
             <li><a href="#secao10">Onde aprender e praticar</a></li>
-            <li><a href="#secao11">Glossário</a></li>
-            <li><a href="#secao12">Próximos passos</a></li>
-            <li><a href="#secao13">Referências</a></li>
+            <li><a href="#secao11">Conteúdo complementar</a></li>
+            <li><a href="#secao12">Glossário</a></li>
+            <li><a href="#secao13">Próximos passos</a></li>
+            <li><a href="#secao14">Referências</a></li>
         </ul>
     </nav>
 
@@ -94,15 +95,28 @@ revisado_em: PENDENTE DE REVISAO
                 <li>O que TLS/995 adiciona e o que não resolve.</li>
             </ul>
 
-            <h3 id="secao5">Analogia para iniciantes</h3>
+            <h3 id="secao5">O que é, de onde veio e por que</h3>
+            <p>
+                O POP3 é um protocolo de retirada de mensagens de uma caixa no servidor para o cliente. A sessão é curta: o cliente conecta, autentica, lista ou baixa mensagens e encerra. O nome "post office" compara o servidor a um posto de correio: as mensagens ficam lá até serem retiradas. O protocolo não mantém uma caixa compartilhada e sincronizada entre vários dispositivos.
+            </p>
+            <p>
+                A família POP começa em 1984, com o RFC 918, o Post Office Protocol (POP1), assinado por Joyce K. Reynolds. O RFC 937, em 1985, trouxe o POP2, com mais operações. O POP3 surgiu no RFC 1081, em 1988, e passou por revisões (RFC 1225, 1991; RFC 1460, 1993; RFC 1725, 1994) até o RFC 1939, em maio de 1996, que o tornou um padrão (STD 53), escrito por John G. Myers e Marshall T. Rose.
+            </p>
+            <p>
+                O POP3 existiu para máquinas pequenas que não podiam manter um servidor de e-mail sempre ligado. O próprio RFC 1939 explica que um workstation ou um computador pessoal pode não ter recursos ou conectividade contínua para operar um servidor de mensagens. Nesse caso, fazer o servidor oferecer um "maildrop" e o cliente buscar as mensagens era simples e suficiente. O foco foi download eficiente, não colaboração entre dispositivos.
+            </p>
+
             <div class="publi-destaque">
-                <p>
-                    Imagine pegar um pacote de uma caixa de correio e levar para casa. Depois de levar, a caixa pode ser esvaziada ou deixar o remanescente, dependendo da regra. O POP3 faz algo parecido: transfere mensagens para o dispositivo e pode remover do servidor. Em várias máquinas, isso pode significar cópias independentes, não uma caixa compartilhada.
-                </p>
-                <p>
-                    <strong>Onde a analogia falha:</strong> o correio não sincroniza o que foi feito em outra caixa; o POP3 também não mantém o mesmo estado em vários dispositivos. Além disso, a decisão de apagar do servidor é configuração/cliente/servidor, e não uma garantia de backup local.
+                <img style="max-width: 1100px;" src="/conteudo/protocolos/img/pop3-timeline.png"
+                    alt="Linha do tempo do POP3 de 1984 a 1996, com o RFC 918, o RFC 937, o RFC 1081 e o RFC 1939">
+                <p style="font-style: italic; font-size: 10px;">
+                    Figura 1 — Linha do tempo do POP3: do POP1 (RFC 918, 1984) à especificação atual (RFC 1939, 1996).
                 </p>
             </div>
+
+            <p>
+                A Figura 1 reúne as versões da família. O POP1 (RFC 918) e o POP2 (RFC 937) estabeleceram a ideia de retirada; o POP3 (RFC 1081) a consolidou; o RFC 1939, em 1996, é a referência do protocolo básico ainda hoje. A especificação foi atualizada por mecanismos de extensão, como o RFC 2449, sem trocar o núcleo do protocolo.
+            </p>
 
             <h3 id="secao6">Como o POP3 funciona passo a passo</h3>
 
@@ -137,18 +151,19 @@ Certificate chain
                 A conexão estabeleceu TLS e apresentou a corrente de certificado do servidor. Uma sessão POP3 ilustrativa usa comandos como <code>USER usuario</code>, <code>PASS senha</code>, <code>STAT</code>, <code>RETR 1</code>, <code>DELE 1</code> e <code>QUIT</code>; o exemplo do TLS é real, e a sessão POP3 é ilustrativa porque faltaram credenciais de uma conta.
             </p>
 
-            <h3 id="secao8">Erros comuns</h3>
+            <h4>Em diferentes plataformas</h4>
+            <p>
+                A checagem do certificado TLS é a mesma em Linux e macOS. No Windows, use o <code>openssl.exe</code>, se estiver instalado; o caminho varia (VERIFICAR no seu ambiente).
+            </p>
             <ul>
-                <li><strong>Achar que POP3 sincroniza todos os dispositivos.</strong> Ele foi projetado para download/extração; a sincronia multi-dispositivo é mais natural no IMAP.</li>
-                <li><strong>Confundir POP3 com IMAP.</strong> POP3 baixa/extrai; IMAP mantém/sincroniza no servidor.</li>
-                <li><strong>Achar que POP3 já é cifrado.</strong> Use POP3S/995 ou TLS; a cifra não é automática em todas as configurações.</li>
-                <li><strong>Ignorar a regra de exclusão.</strong> Manter ou remover do servidor muda o que aparece em outros clientes; revise a configuração.</li>
-                <li><strong>Esperar backup automático.</strong> Download local não é backup completo; mantenha cópias e cuidado com exclusão.</li>
+                <li><strong>Linux/macOS:</strong> <code>openssl s_client -connect pop.gmail.com:995 -crlf</code> mostra o certificado e a negociação TLS.</li>
+                <li><strong>Windows:</strong> <code>openssl.exe s_client -connect pop.gmail.com:995 -crlf</code>, com o OpenSSL no PATH; caso contrário, use um cliente de e-mail para testar a conta (VERIFICAR a instalação).</li>
+                <li><strong>Python 3 (todas):</strong> o módulo <code>poplib</code> da biblioteca padrão oferece <code>POP3_SSL</code>; o caminho do interpretador varia (<code>python3</code> ou <code>python</code>).</li>
             </ul>
 
             <!-- [FUTURO: pratica] -->
 
-            <h3 id="secao9">Detalhes técnicos</h3>
+            <h3 id="secao8">Detalhes técnicos</h3>
             <p>
                 <strong>Protocolo:</strong> o POP3 define comandos/respostas em texto, estados de sessão e codificação de mensagens. A versão 3 é a mais comum; extensões anunciam recursos como UIDL e autenticação.
             </p>
@@ -162,6 +177,17 @@ Certificate chain
                 <strong>Limitações:</strong> menos recursos de pastas/busca/sincronização que IMAP; mais adequado a cenários de um dispositivo ou download controlado.
             </p>
 
+            <h3 id="secao9">Comparação com protocolos relacionados</h3>
+            <p>
+                <strong>POP3 x IMAP.</strong> O POP3 baixa mensagens para o dispositivo e pode removê-las do servidor; o IMAP mantém a caixa no servidor e sincroniza estado entre vários dispositivos. O POP3 é mais simples e costuma funcionar bem em uma máquina principal; o IMAP é mais adequado a celular, computador e outros acessos simultâneos.
+            </p>
+            <p>
+                <strong>POP3 x JMAP.</strong> O JMAP (RFC 8620/8621) mantém as mensagens no servidor e usa JSON/HTTP para consultar e alterar a caixa. Ele não faz o papel de baixar tudo para um disco local como o POP3; a escolha depende se você quer sincronia ou uma cópia local controlada.
+            </p>
+            <p>
+                <strong>POP3 x POP1/POP2.</strong> O POP1 (RFC 918) e o POP2 (RFC 937) são versões antigas com menos comandos e recursos. O POP3 adicionou identificadores únicos e mecanismos de extensão, mantendo a ideia de retirada simples. Hoje o POP3 é a versão referência da família.
+            </p>
+
             <h3 id="secao10">Onde aprender e praticar</h3>
             <ul>
                 <li>MDN Web Docs. <em>POP3</em> (glossary). Gratuito, em inglês, sem cadastro. Visão geral.</li>
@@ -170,7 +196,25 @@ Certificate chain
 
             <!-- [FUTURO: quiz] -->
 
-            <h3 id="secao11">Glossário</h3>
+            <h3 id="secao11">Conteúdo complementar</h3>
+            <p>
+                Um vídeo dedicado ao POP3, do funcionamento às limitações:
+            </p>
+            <ul>
+                <li>
+                    <strong>What is Post Office Protocol Version 3 (POP3)?</strong> — canal <strong>Tech Gee</strong>, em inglês, disponível em
+                    <a href="https://www.youtube.com/watch?v=ZSioLcAlA9A" target="_blank" rel="noopener">https://www.youtube.com/watch?v=ZSioLcAlA9A</a> (visto em 11/12/2026).
+                </li>
+            </ul>
+            <p>
+                Especificações oficiais para leitura depois:
+            </p>
+            <ul>
+                <li>RFC 1939 — <strong>Post Office Protocol - Version 3</strong>: <a href="https://www.rfc-editor.org/rfc/rfc1939.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc1939.html</a>.</li>
+                <li>RFC 2449 — <strong>POP3 Extension Mechanism</strong>: <a href="https://www.rfc-editor.org/rfc/rfc2449.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc2449.html</a>.</li>
+            </ul>
+
+            <h3 id="secao12">Glossário</h3>
             <ul>
                 <li><strong>POP3:</strong> protocolo de download de e-mail.</li>
                 <li><strong>POP3S:</strong> POP3 sobre TLS, porta 995.</li>
@@ -178,17 +222,20 @@ Certificate chain
                 <li><strong>DELE:</strong> comando para marcar exclusão.</li>
                 <li><strong>UIDL:</strong> identificador único de mensagem.</li>
                 <li><strong>IMAP:</strong> protocolo de sincronização alternativo.</li>
+                <li><strong>Maildrop:</strong> caixa/servidor que guarda as mensagens até a retirada.</li>
             </ul>
 
-            <h3 id="secao12">Próximos passos</h3>
+            <h3 id="secao13">Próximos passos</h3>
             <ul>
                 <li><em>Em breve:</em> WebSockets, para conexão em tempo real.</li>
             </ul>
 
-            <h3 id="secao13">Referências</h3>
+            <h3 id="secao14">Referências</h3>
             <ul>
                 <li>MYERS, J.; ROSE, M. <strong>Post Office Protocol - Version 3</strong>. RFC 1939, Internet Engineering Task Force, maio de 1996. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc1939.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc1939.html</a>. Acesso em: 11 dez. 2026.</li>
                 <li>GELLENS, R.; NEWMAN, C.; LUNDBLADE, L. <strong>POP3 Extension Mechanism</strong>. RFC 2449, Internet Engineering Task Force, novembro de 1998. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc2449.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc2449.html</a>. Acesso em: 11 dez. 2026.</li>
+                <li>REYNOLDS, J. K. <strong>Post Office Protocol</strong>. RFC 918, Internet Engineering Task Force, agosto de 1984. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc918.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc918.html</a>. Acesso em: 11 dez. 2026.</li>
+                <li>MYERS, J. <strong>Post Office Protocol - Version 3</strong>. RFC 1081, Internet Engineering Task Force, fevereiro de 1988. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc1081.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc1081.html</a>. Acesso em: 11 dez. 2026.</li>
             </ul>
 
             <p>Revisado em: PENDENTE DE REVISÃO</p>
