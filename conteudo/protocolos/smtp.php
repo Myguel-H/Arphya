@@ -55,15 +55,16 @@ revisado_em: PENDENTE DE REVISAO
             <li><a href="#secao2">Resumo rápido</a></li>
             <li><a href="#secao3">Antes de começar</a></li>
             <li><a href="#secao4">Ao terminar, você vai entender</a></li>
-            <li><a href="#secao5">Analogia para iniciantes</a></li>
+            <li><a href="#secao5">O que é, de onde veio e por que</a></li>
             <li><a href="#secao6">Como o SMTP funciona passo a passo</a></li>
             <li><a href="#secao7">Exemplo real</a></li>
-            <li><a href="#secao8">Erros comuns</a></li>
-            <li><a href="#secao9">Detalhes técnicos</a></li>
+            <li><a href="#secao8">Detalhes técnicos</a></li>
+            <li><a href="#secao9">Comparação com protocolos relacionados</a></li>
             <li><a href="#secao10">Onde aprender e praticar</a></li>
-            <li><a href="#secao11">Glossário</a></li>
-            <li><a href="#secao12">Próximos passos</a></li>
-            <li><a href="#secao13">Referências</a></li>
+            <li><a href="#secao11">Conteúdo complementar</a></li>
+            <li><a href="#secao12">Glossário</a></li>
+            <li><a href="#secao13">Próximos passos</a></li>
+            <li><a href="#secao14">Referências</a></li>
         </ul>
     </nav>
 
@@ -94,15 +95,31 @@ revisado_em: PENDENTE DE REVISAO
                 <li>O que TLS, autenticação e SPF/DKIM/DMARC mudam.</li>
             </ul>
 
-            <h3 id="secao5">Analogia para iniciantes</h3>
+            <h3 id="secao5">O que é, de onde veio e por que</h3>
+            <p>
+                O SMTP é um protocolo de troca de mensagens entre computadores. Ele funciona por envio e armazenamento temporário (<em>store-and-forward</em>): o remetente entrega a mensagem a um servidor, que a guarda e a repassa ao próximo salto até o servidor de destino. O SMTP transporta o envelope (remetente e destinatários) e a mensagem (cabeçalhos e corpo). Ele não decide se a pessoa vai ler a mensagem.
+            </p>
+            <p>
+                A origem está na ARPANET, a rede que antecedeu a Internet. Em 1971, Ray Tomlinson, da BBN, combinou um programa para enviar mensagens dentro de uma mesma máquina (SNDMSG) com um mecanismo para copiar arquivos entre máquinas (CPYNET). O resultado foi a primeira mensagem de e-mail entre dois computadores da rede. Tomlinson escolhi o <code>@</code> para separar usuário e máquina, para ler como "usuário na máquina". Antes disso, o e-mail existia dentro de um único sistema de computadores compartilhados, como o MAIL do MIT em 1965.
+            </p>
+            <p>
+                Em 1981, Jon Postel publicou o RFC 788, uma primeira especificação do Simple Mail Transfer Protocol. Em agosto de 1982, o RFC 821 revisou e simplificou o protocolo, que se tornou o padrão de envio. O formato da mensagem foi descrito pelo RFC 822, de Dave Crocker, e o roteamento por domínio veio com o registro MX (RFC 974, 1986). A versão atual é o RFC 5321, de 2008, junto com o RFC 5322 para o formato da mensagem.
+            </p>
+            <p>
+                O SMTP existiu porque a rede precisava mover mensagens entre máquinas que nem sempre estavam ligadas ao mesmo tempo. Uma conversa direta e síncrona não servia bem a esse cenário: o envio com armazenamento temporário permitia que o remetente entregasse a mensagem a um servidor e voltasse a trabalhar. A simplicidade de comandos e códigos de resposta ajudou a implantação em várias máquinas e redes.
+            </p>
+
             <div class="publi-destaque">
-                <p>
-                    Imagine um sistema de correio: você entrega uma carta no balcão, o operador anota remetente e destinatário, e a carta segue para o centro de distribuição até a casa do destinatário. O SMTP faz a parte do envio e da roteirização da mensagem; a caixa de entrada é onde a pessoa depois procura o correio.
-                </p>
-                <p>
-                    <strong>Onde a analogia falha:</strong> o correio pode entregar mas não garante que a pessoa leia; o SMTP também entrega ao servidor, não à caixa de entrada do usuário. Além disso, spam e autenticação são problemas reais: apenas entregar não significa que a mensagem deve ser aceita ou exibida.
+                <img style="max-width: 1100px;" src="/conteudo/protocolos/img/smtp-timeline.png"
+                    alt="Linha do tempo do SMTP de 1971 a 2008, com Ray Tomlinson, o RFC 821, o registro MX e o RFC 5321">
+                <p style="font-style: italic; font-size: 10px;">
+                    Figura 1 — Linha do tempo do SMTP: da primeira mensagem em rede (1971) à especificação atual (RFC 5321, 2008).
                 </p>
             </div>
+
+            <p>
+                A Figura 1 reúne esses marcos. Ela mostra que o SMTP não nasceu pronto: a mensagem em rede (1971), a especificação do protocolo (RFC 821, 1982), o roteamento por MX (1986) e a versão atual (2008) são etapas diferentes, cada uma respondendo a um problema da época.
+            </p>
 
             <h3 id="secao6">Como o SMTP funciona passo a passo</h3>
 
@@ -146,18 +163,19 @@ QUIT
                 O cliente anunciou sua identidade, informou remetente e destinatário, iniciou o conteúdo com <code>DATA</code>, terminou com um ponto sozinho e recebeu 250 OK. O <code>QUIT</code> encerrou com 221 Bye. Esses códigos indicam o resultado de cada etapa.
             </p>
 
-            <h3 id="secao8">Erros comuns</h3>
+            <h4>Em diferentes plataformas</h4>
+            <p>
+                O raciocínio é o mesmo em Linux, macOS e Windows. O Python 3 existe nas três plataformas e o módulo <code>smtplib</code> faz parte da biblioteca padrão; o caminho para o executável pode variar (por exemplo, <code>python3</code> ou <code>python</code>).
+            </p>
             <ul>
-                <li><strong>Achar que SMTP coloca o e-mail na caixa de entrada.</strong> SMTP entrega ao servidor de entrada; IMAP/POP3 servem para ler/sincronizar.</li>
-                <li><strong>Confundir SMTP com IMAP/POP3.</strong> SMTP envia; IMAP sincroniza/leve no servidor; POP3 baixa para o dispositivo.</li>
-                <li><strong>Achar que SMTP já é cifrado.</strong> A cifra depende da porta/TLS habilitada; portas de submissão são comuns para envio autenticado.</li>
-                <li><strong>Ignorar autenticação/domínio.</strong> SPF/DKIM/DMARC ajudam a reduzir spam/falsificação, mas não são encryption nem garantia de entrega.</li>
-                <li><strong>Esperar entrega imediata.</strong> Fila, bloqueios e problemas do destino podem atrasar ou rejeitar.</li>
+                <li><strong>Linux:</strong> <code>openssl s_client -connect smtp.gmail.com:587 -starttls smtp</code> inspeciona a negociação STARTTLS sem autenticar.</li>
+                <li><strong>macOS:</strong> o mesmo comando com o OpenSSL do sistema; o <code>python3</code> também está disponível no Terminal.</li>
+                <li><strong>Windows:</strong> use o <code>openssl.exe</code>, se o OpenSSL estiver instalado, ou o script Python. O caminho do OpenSSL varia conforme a instalação (VERIFICAR no seu ambiente).</li>
             </ul>
 
             <!-- [FUTURO: pratica] -->
 
-            <h3 id="secao9">Detalhes técnicos</h3>
+            <h3 id="secao8">Detalhes técnicos</h3>
             <p>
                 <strong>Comandos e códigos:</strong> EHLO/HELO, AUTH, MAIL FROM, RCPT TO, DATA, RSET, NOOP, QUIT. Códigos 2xx são positivos, 4xx temporários e 5xx permanentes, conforme a situação.
             </p>
@@ -171,6 +189,17 @@ QUIT
                 <strong>Autenticação:</strong> SPF diz quais servidores podem enviar pelo domínio; DKIM assina mensagens; DMARC combina SPF/DKIM com política de remoção/exibição. São mecanismos de confiança de domínio, não criptografia ponta a ponta da caixa de entrada.
             </p>
 
+            <h3 id="secao9">Comparação com protocolos relacionados</h3>
+            <p>
+                <strong>SMTP x IMAP e POP3.</strong> O SMTP envia e repassa mensagens; o IMAP acessa e sincroniza o que fica no servidor; o POP3 baixa mensagens para o dispositivo e pode removê-las. São papéis diferentes: um envia, os outros leem/extraem. Um mesmo usuário pode usar os três ao mesmo tempo.
+            </p>
+            <p>
+                <strong>SMTP x JMAP.</strong> O JMAP (RFC 8620/8621) é uma alternativa moderna ao IMAP, com mensagens em JSON e consultas por HTTP. Ele também não envia e-mail: a envio fica com SMTP ou com um protocolo de submissão. Compare pelo acesso à caixa de entrada, não pelo transporte.
+            </p>
+            <p>
+                <strong>SMTP x FTP de e-mail.</strong> Historicamente, algumas mensagens passaram por comandos de FTP. O SMTP separou o transporte de mensagem e se tornou mais simples e previsível; o FTP deixou de ser o caminho normal para e-mail.
+            </p>
+
             <h3 id="secao10">Onde aprender e praticar</h3>
             <ul>
                 <li>MDN Web Docs. <em>SMTP</em> (glossary). Gratuito, em inglês, sem cadastro. Visão geral.</li>
@@ -179,7 +208,25 @@ QUIT
 
             <!-- [FUTURO: quiz] -->
 
-            <h3 id="secao11">Glossário</h3>
+            <h3 id="secao11">Conteúdo complementar</h3>
+            <p>
+                Um vídeo que mostra o fluxo de envio do início ao fim:
+            </p>
+            <ul>
+                <li>
+                    <strong>SMTP Explained | How Email Works in Computer Networks | SMTP Tutorial for Beginners</strong> — canal <strong>TechTerms</strong>, em inglês, disponível em
+                    <a href="https://www.youtube.com/watch?v=AcBhyCPJTEk" target="_blank" rel="noopener">https://www.youtube.com/watch?v=AcBhyCPJTEk</a> (visto em 11/12/2026).
+                </li>
+            </ul>
+            <p>
+                Especificações oficiais para leitura depois:
+            </p>
+            <ul>
+                <li>RFC 5321 — <strong>Simple Mail Transfer Protocol</strong>: <a href="https://www.rfc-editor.org/rfc/rfc5321.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc5321.html</a>.</li>
+                <li>RFC 5322 — <strong>Internet Message Format</strong>: <a href="https://www.rfc-editor.org/rfc/rfc5322.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc5322.html</a>.</li>
+            </ul>
+
+            <h3 id="secao12">Glossário</h3>
             <ul>
                 <li><strong>SMTP:</strong> protocolo de envio de e-mail.</li>
                 <li><strong>MX:</strong> registro DNS que indica o servidor de e-mail do domínio.</li>
@@ -187,17 +234,20 @@ QUIT
                 <li><strong>SPF/DKIM/DMARC:</strong> mecanismos de autenticação de domínio.</li>
                 <li><strong>Submission:</strong> envio autenticado por um cliente.</li>
                 <li><strong>IMAP/POP3:</strong> protocolos de leitura/download de e-mail.</li>
+                <li><strong>Store-and-forward:</strong> envio com armazenamento temporário em servidores intermediários.</li>
             </ul>
 
-            <h3 id="secao12">Próximos passos</h3>
+            <h3 id="secao13">Próximos passos</h3>
             <ul>
                 <li><em>Em breve:</em> IMAP, para leitura e sincronização.</li>
             </ul>
 
-            <h3 id="secao13">Referências</h3>
+            <h3 id="secao14">Referências</h3>
             <ul>
                 <li>KLENSIN, J. <strong>Simple Mail Transfer Protocol</strong>. RFC 5321, Internet Engineering Task Force, outubro de 2008. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc5321.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc5321.html</a>. Acesso em: 11 dez. 2026.</li>
                 <li>RESNICK, P. (ed.). <strong>Internet Message Format</strong>. RFC 5322, Internet Engineering Task Force, outubro de 2008. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc5322.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc5322.html</a>. Acesso em: 11 dez. 2026.</li>
+                <li>CROCKER, D. <strong>Standard for the Format of ARPA Internet Text Messages</strong>. RFC 822, Internet Engineering Task Force, agosto de 1982. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc822.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc822.html</a>. Acesso em: 11 dez. 2026.</li>
+                <li>POSTEL, J. <strong>Simple Mail Transfer Protocol</strong>. RFC 821, Internet Engineering Task Force, agosto de 1982. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc821.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc821.html</a>. Acesso em: 11 dez. 2026.</li>
             </ul>
 
             <p>Revisado em: PENDENTE DE REVISÃO</p>
