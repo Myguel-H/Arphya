@@ -55,15 +55,16 @@ revisado_em: PENDENTE DE REVISAO
             <li><a href="#secao2">Resumo rápido</a></li>
             <li><a href="#secao3">Antes de começar</a></li>
             <li><a href="#secao4">Ao terminar, você vai entender</a></li>
-            <li><a href="#secao5">Analogia para iniciantes</a></li>
+            <li><a href="#secao5">O que é, de onde veio e por que</a></li>
             <li><a href="#secao6">Como o HTTP funciona passo a passo</a></li>
             <li><a href="#secao7">Exemplo real</a></li>
-            <li><a href="#secao8">Erros comuns</a></li>
-            <li><a href="#secao9">Detalhes técnicos</a></li>
+            <li><a href="#secao8">Detalhes técnicos</a></li>
+            <li><a href="#secao9">Comparação com protocolos relacionados</a></li>
             <li><a href="#secao10">Onde aprender e praticar</a></li>
-            <li><a href="#secao11">Glossário</a></li>
-            <li><a href="#secao12">Próximos passos</a></li>
-            <li><a href="#secao13">Referências</a></li>
+            <li><a href="#secao11">Conteúdo complementar</a></li>
+            <li><a href="#secao12">Glossário</a></li>
+            <li><a href="#secao13">Próximos passos</a></li>
+            <li><a href="#secao14">Referências</a></li>
         </ul>
     </nav>
 
@@ -87,7 +88,7 @@ revisado_em: PENDENTE DE REVISAO
 
             <h3 id="secao3">Antes de começar</h3>
             <p>
-                Nenhum pré-requisito é obrigatório. Se você já sabe o que é um site e como funciona um navegador, o conteúdo fica mais natural; se não sabe, a analogia abaixo abre o assunto.
+                Nenhum pré-requisito é obrigatório. Se você já sabe o que é um site e como funciona um navegador, o conteúdo fica mais natural; se não sabe, a seção "O que é, de onde veio e por que" abre o assunto.
             </p>
 
             <h3 id="secao4">Ao terminar, você vai entender</h3>
@@ -98,15 +99,23 @@ revisado_em: PENDENTE DE REVISAO
                 <li>Como distinguir HTTP de HTTPS e por que a diferença é segurança.</li>
             </ul>
 
-            <h3 id="secao5">Analogia para iniciantes</h3>
+            <h3 id="secao5">O que é, de onde veio e por que</h3>
+            <p>
+                <strong>O que é:</strong> HTTP é o protocolo de aplicação que define como um cliente, normalmente um navegador, pede um recurso a um servidor e como o servidor responde. A especificação trata de mensagens, métodos, códigos de status, cabeçalhos e corpo; não trata de como os bytes são transportados. Essa separação permite que o HTTP rode sobre TCP, sobre QUIC ou sobre outro transporte, desde que a mensagem chegue intacta e na ordem.
+            </p>
+            <p>
+                <strong>De onde veio e por que:</strong> HTTP nasceu do projeto da web no CERN. Tim Berners-Lee propôs, em março de 1989, um sistema de documentos ligados por hiperlinks; para que um cliente pedisse um documento a um servidor, era preciso um conjunto mínimo de regras. A primeira versão, HTTP/0.9 (1991), tinha apenas o método GET e devolvia o documento inteiro, sem cabeçalhos nem código de status. A necessidade era simples: compartilhar hipertexto entre computadores de redes heterogêneas, com um formato que qualquer implementação pudesse entender. A RFC 1945 (1996) padronizou o HTTP/1.0, com versão, cabeçalhos e status; a RFC 2068 (1997) trouxe o HTTP/1.1, com conexões persistentes; as RFCs 7230 a 7235 (2014) reescreveram essa base; e as RFCs 9110, 9113 e 9114 (2022) consolidaram a semântica, o HTTP/2 e o HTTP/3. Cada etapa respondeu a um problema concreto: mensagens legíveis e extensíveis no 1.0, reuso de conexão no 1.1 e menor latência no 2 e no 3.
+            </p>
             <div class="publi-destaque">
-                <p>
-                    Imagine um restaurante. Você olha o cardápio, faz um pedido e espera o prato ser trazido. O pedido é a requisição; o prato é a resposta. O garçom leva o pedido até a cozinha e traz o resultado de volta. Se você fizer outro pedido, é uma nova interação, a menos que algo carregue a informação da anterior.
-                </p>
-                <p>
-                    <strong>Onde a analogia falha:</strong> o restaurante tem uma cozinha, um cardápio e uma operação por trás do atendimento; o HTTP não é a cozinha nem o aplicativo que decide o prato. O HTTP só organiza o pedido e a resposta em formato. Além disso, o restaurante pode reconhecer um cliente frequente; o HTTP, por si só, não identifica ninguém. Cookies e sessões são mecanismos que carregam contexto entre pedidos, mas não fazem do HTTP um protocolo com memória.
+                <img style="max-width: 1000px;" src="/conteudo/protocolos/img/http-timeline.png"
+                    alt="Linha do tempo do HTTP, de 1989 a 2022, com as principais versões e RFCs">
+                <p style="font-style: italic; font-size: 10px;">
+                    Figura 1 — Linha do tempo do HTTP: da proposta de 1989 ao agrupamento das RFCs 9110, 9113 e 9114 em 2022.
                 </p>
             </div>
+            <p>
+                A Figura 1 junta essas etapas em uma linha só. Ela mostra que o HTTP não mudou de conceito ao longo do tempo, mas ganhou detalhes a cada versão; as datas indicam a publicação da especificação, não o momento em que cada recurso se tornou uso comum.
+            </p>
 
             <h3 id="secao6">Como o HTTP funciona passo a passo</h3>
 
@@ -147,12 +156,12 @@ revisado_em: PENDENTE DE REVISAO
                 <img style="max-width: 1000px;" src="/conteudo/protocolos/img/http-flow.png"
                     alt="Fluxo de uma requisição e uma resposta HTTP">
                 <p style="font-style: italic; font-size: 10px;">
-                    Figura 1 — O cliente envia uma requisição e o servidor responde com um código e conteúdo.
+                    Figura 2 — O cliente envia uma requisição e o servidor responde com um código e conteúdo.
                 </p>
             </div>
 
             <p>
-                Rodei um servidor HTTP local com o Python e fiz um pedido com <code>curl</code>. A saída abaixo é real, do ambiente usado para escrever esta página (Python 3.11.2):
+                A Figura 2 resume o caminho completo antes da saída real do terminal. Rodei um servidor HTTP local com o Python e fiz um pedido com <code>curl</code>. A saída abaixo é real, do ambiente usado para escrever esta página (Python 3.11.2):
             </p>
             <pre><code>HTTP/1.0 200 OK
 Server: SimpleHTTP/0.6 Python/3.11.2
@@ -166,18 +175,9 @@ Last-Modified: Fri, 11 Dec 2026 14:52:13 GMT
                 A primeira linha é a resposta: versão HTTP/1.0, código 200 (sucesso) e a frase OK. As linhas seguintes são cabeçalhos. A linha em branco separa os cabeçalhos do corpo, que é o HTML pedido. O <code>Content-Length</code> indica 61 bytes; o <code>Content-type</code> diz que o conteúdo é HTML. Note que este servidor local usou HTTP/1.0; muitos sites usam versões mais novas, mas a estrutura da mensagem se parece.
             </p>
 
-            <h3 id="secao8">Erros comuns</h3>
-            <ul>
-                <li><strong>Confundir HTTP com HTTPS.</strong> HTTP é o protocolo do pedido e da resposta; HTTPS é HTTP rodando sobre TLS, com a conexão criptografada e autenticada por certificado. HTTP, sozinho, não criptografa o conteúdo.</li>
-                <li><strong>Tratar 404 e 403 como a mesma coisa.</strong> 404 significa que o recurso não foi encontrado; 403 significa que o acesso é proibido, mesmo se o recurso existir.</li>
-                <li><strong>Achar que cookie é um protocolo separado.</strong> Cookie é transportado em cabeçalhos; o mecanismo de sessão é da aplicação.</li>
-                <li><strong>Achar que stateless significa que nada é lembrado.</strong> O protocolo não guarda estado entre pedidos, mas a aplicação pode guardar e carregar esse estado com cookies, tokens ou sessões.</li>
-                <li><strong>Achar que a conexão fica sempre aberta.</strong> HTTP/1.1 pode manter conexão viva, mas há timeouts e comportamentos por versão/proxy; HTTP/2 e HTTP/3 mudam a forma de usar a conexão.</li>
-            </ul>
-
             <!-- [FUTURO: pratica] -->
 
-            <h3 id="secao9">Detalhes técnicos</h3>
+            <h3 id="secao8">Detalhes técnicos</h3>
             <details>
                 <summary>Métodos, códigos de status e cabeçalhos</summary>
                 <p>
@@ -197,15 +197,34 @@ Last-Modified: Fri, 11 Dec 2026 14:52:13 GMT
                 </p>
             </details>
 
+            <h3 id="secao9">Comparação com protocolos relacionados</h3>
+            <ul>
+                <li><strong>HTTP e HTTPS:</strong> HTTPS é HTTP sobre TLS. O pedido e a resposta continuam os mesmos; muda o canal, que passa a ser cifrado e autenticado. HTTP costuma usar a porta 80 e HTTPS a 443, por convenção.</li>
+                <li><strong>HTTP e HTTP/3 sobre QUIC:</strong> o HTTP/3 não inventa outro modelo de pedido e resposta; ele usa o QUIC como transporte, sobre UDP. O QUIC traz multiplexação e criptografia próprias, e o HTTP/2 continua usando TCP.</li>
+                <li><strong>HTTP e WebSocket:</strong> o WebSocket abre uma conexão persistente e full-duplex para trocar mensagens nos dois sentidos. O HTTP é pedido-resposta; a conexão WebSocket é aberta por um pedido HTTP e depois muda de modo.</li>
+                <li><strong>HTTP e gRPC:</strong> o gRPC é uma forma de chamada de procedimentos remotos com definição de serviço e geração de código, normalmente sobre HTTP/2. O HTTP é mais genérico e organiza a comunicação por métodos e recursos.</li>
+            </ul>
+
             <h3 id="secao10">Onde aprender e praticar</h3>
             <ul>
                 <li>MDN Web Docs. <em>Overview of HTTP</em>. Gratuito, em inglês, sem cadastro. Boa página para entender o modelo cliente-servidor, mensagens e versões.</li>
                 <li>MDN Web Docs. <em>HTTP response status codes</em>. Gratuito, em inglês, sem cadastro. Referência para códigos de status e o que significam.</li>
             </ul>
+            <p>
+                <strong>Em diferentes plataformas.</strong> O <code>curl</code> está em Linux e macOS e já vem instalado no Windows 10 e 11; <code>curl -I https://exemplo.com</code> mostra os cabeçalhos da resposta. No Windows, o PowerShell também oferece <code>Invoke-WebRequest</code> (VERIFICAR na sua versão do sistema). Para testar um servidor local, <code>python -m http.server</code> serve a pasta atual.
+            </p>
+
+            <h3 id="secao11">Conteúdo complementar</h3>
+            <p>
+                Vídeo: <strong>What is HTTP and How Does It Work?</strong>, do canal <strong>Josean Martinez</strong>, em inglês (9 min 26 s, publicado em 01/12/2021). Disponível em: <a href="https://www.youtube.com/watch?v=2yfDgnm6eAs" target="_blank" rel="noopener">https://www.youtube.com/watch?v=2yfDgnm6eAs</a>.
+            </p>
+            <p>
+                Documentos oficiais: <strong>RFC 9110 — HTTP Semantics</strong> (Internet Engineering Task Force, junho de 2022), em <a href="https://www.rfc-editor.org/rfc/rfc9110.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc9110.html</a>; e <strong>RFC 9113 — HTTP/2</strong>, em <a href="https://www.rfc-editor.org/rfc/rfc9113.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc9113.html</a>.
+            </p>
 
             <!-- [FUTURO: quiz] -->
 
-            <h3 id="secao11">Glossário</h3>
+            <h3 id="secao12">Glossário</h3>
             <ul>
                 <li><strong>Requisição:</strong> mensagem enviada pelo cliente para o servidor, com método, caminho, cabeçalhos e, se houver, corpo.</li>
                 <li><strong>Resposta:</strong> mensagem enviada pelo servidor, com código de status, cabeçalhos e, se houver, corpo.</li>
@@ -216,14 +235,14 @@ Last-Modified: Fri, 11 Dec 2026 14:52:13 GMT
                 <li><strong>Cookie:</strong> pequeno dado definido pelo servidor e reenviado pelo cliente em pedidos futuros, usado para carregar contexto.</li>
             </ul>
 
-            <h3 id="secao12">Próximos passos</h3>
+            <h3 id="secao13">Próximos passos</h3>
             <ul>
                 <li><em>Em breve:</em> HTTPS, para entender como o HTTP fica criptografado.</li>
                 <li><em>Em breve:</em> IP, para entender como o pacote chega ao destino.</li>
                 <li><em>Em breve:</em> TCP, para entender a entrega confiável por baixo do HTTP.</li>
             </ul>
 
-            <h3 id="secao13">Referências</h3>
+            <h3 id="secao14">Referências</h3>
             <ul>
                 <li>FIELDING, R.; NOTTINGHAM, M.; RESCHKE, J. (eds.). <strong>HTTP Semantics</strong>. RFC 9110, Internet Engineering Task Force, junho de 2022. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc9110.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc9110.html</a>. Acesso em: 11 dez. 2026.</li>
             </ul>
