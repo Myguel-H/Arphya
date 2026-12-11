@@ -110,19 +110,19 @@ revisado_em: PENDENTE DE REVISAO
 
             <h2>Exemplo real</h2>
             <p>
-                Rodei um script pequeno com o módulo <code>ipaddress</code> do Python (3.11.2) usando endereços de documentação. A saída abaixo é real:
+                Rodei uma sessão com o módulo <code>ipaddress</code> do Python (3.11.2) usando endereços de documentação. A saída abaixo é real:
             </p>
             <pre><code>&gt;&gt;&gt; import ipaddress
 &gt;&gt;&gt; iface = ipaddress.ip_interface("192.0.2.10/24")
-&gt;&gt;&gt; iface.network
-IPv4Network('192.0.2.0/24')
-&gt;&gt;&gt; iface.network.broadcast_address
-IPv4Address('192.0.2.255')
-&gt;&gt;&gt; iface.network.num_addresses
+&gt;&gt;&gt; print(iface.network)
+192.0.2.0/24
+&gt;&gt;&gt; print(iface.network.broadcast_address)
+192.0.2.255
+&gt;&gt;&gt; print(iface.network.num_addresses)
 256
 &gt;&gt;&gt; ipv6 = ipaddress.ip_interface("2001:db8::1/64")
-&gt;&gt;&gt; ipv6.network
-IPv6Network('2001:db8::/64')</code></pre>
+&gt;&gt;&gt; print(ipv6.network)
+2001:db8::/64</code></pre>
             <p>
                 O resultado mostra a rede 192.0.2.0/24, o broadcast .255 e 256 endereços no prefixo, incluindo os de rede e broadcast. No IPv6, o /64 deixa 64 bits para a parte de host, o que é comum em redes locais.
             </p>
