@@ -55,15 +55,17 @@ revisado_em: PENDENTE DE REVISAO
             <li><a href="#secao2">Resumo rápido</a></li>
             <li><a href="#secao3">Antes de começar</a></li>
             <li><a href="#secao4">Ao terminar, você vai entender</a></li>
-            <li><a href="#secao5">Analogia para iniciantes</a></li>
+            <li><a href="#secao5">O que é, de onde veio e por que</a></li>
             <li><a href="#secao6">Como o DHCP funciona passo a passo</a></li>
             <li><a href="#secao7">Exemplo real</a></li>
-            <li><a href="#secao8">Erros comuns</a></li>
-            <li><a href="#secao9">Detalhes técnicos</a></li>
+            <li><a href="#secao8">Detalhes técnicos</a></li>
+            <li><a href="#secao9">Comparação com protocolos relacionados</a></li>
             <li><a href="#secao10">Onde aprender e praticar</a></li>
-            <li><a href="#secao11">Glossário</a></li>
-            <li><a href="#secao12">Próximos passos</a></li>
-            <li><a href="#secao13">Referências</a></li>
+            <li><a href="#secao11">Conteúdo complementar</a></li>
+            <li><a href="#secao12">Em diferentes plataformas</a></li>
+            <li><a href="#secao13">Glossário</a></li>
+            <li><a href="#secao14">Próximos passos</a></li>
+            <li><a href="#secao15">Referências</a></li>
         </ul>
     </nav>
 
@@ -94,13 +96,25 @@ revisado_em: PENDENTE DE REVISAO
                 <li>Quando usar DHCP e quando um endereço fixo é melhor.</li>
             </ul>
 
-            <h3 id="secao5">Analogia para iniciantes</h3>
+            <h3 id="secao5">O que é, de onde veio e por que</h3>
+            <p>
+                O DHCP é um protocolo de configuração automática: um cliente pede ou recebe endereço IP e parâmetros como máscara, gateway e servidores DNS, e o servidor responde com uma locação por um tempo limitado. O nome é uma abreviação de Dynamic Host Configuration Protocol, e a letra D destaca a alocação dinâmica, que pode reutilizar endereços quando uma locação termina.
+            </p>
+            <p>
+                O DHCP evoluiu do BOOTP (Bootstrap Protocol), definido no RFC 951 em setembro de 1985 por Bill Croft e John Gilmore. O BOOTP servia principalmente a máquinas sem sistema de arquivos, que precisavam descobrir seu próprio endereço, o de um servidor e o nome de um arquivo para iniciar. Ele usava mensagens bootstrap e, em redes maiores, agentes relay para atravessar sub-redes. O limite era a configuração em grande parte fixa: o BOOTP não tinha a noção de locação dinâmica e reciclagem de endereços que redes com muitos clientes precisavam.
+            </p>
+            <p>
+                O DHCP aparece primeiro em outubro de 1993, nos RFCs 1531 e 1541, e passa a permitir alocação dinâmica de endereços de um pool, além de opções de configuração. O RFC 2131, de março de 1997, assinado por Ralph Droms, obsoleta o RFC 1541 e permanece o núcleo do DHCPv4. A mudança existia para automatizar a configuração de redes grandes, reduzir erros manuais e devolver endereços ao pool quando não eram usados. Para o IPv6, o RFC 3315, de julho de 2003, define o DHCPv6, com mensagens e estados próprios.
+            </p>
+            <p>
+                A Figura 1 mostra esses marcos. Ela concentra a passagem do BOOTP ao DHCPv4 e a chegada do DHCPv6, sem detalhar todas as atualizações posteriores.
+            </p>
+
             <div class="publi-destaque">
-                <p>
-                    Imagine um hotel com recepção. Você chega, a recepção verifica se há um quarto disponível, reserva um para você e entrega as chaves. O quarto tem prazo de permanência; quando o tempo acaba, você negocia renovação ou sai. O DHCP faz algo parecido com endereços e configuração de rede.
-                </p>
-                <p>
-                    <strong>Onde a analogia falha:</strong> o hotel tem uma porta fisicamente protegida e um hóspede que conhece; o DHCP não garante que a rede é segura nem que o cliente é confiável. Também não existe um "check-in" criptografado por padrão; a autenticação e a proteção dependem de outros mecanismos. E nem todo dispositivo precisa de quarto compartilhado: alguns usam endereço fixo.
+                <img style="max-width: 1000px;" src="/conteudo/protocolos/img/dhcp-historia.svg"
+                    alt="Linha do tempo do DHCP com os marcos de 1985, 1993, 1997 e 2003">
+                <p style="font-style: italic; font-size: 10px;">
+                    Figura 1 — Linha do tempo do DHCP, de 1985 a 2003.
                 </p>
             </div>
 
@@ -140,18 +154,9 @@ default via 192.168.25.1 dev enp4s0 proto dhcp src 192.168.17.27 metric 100</cod
                 O marcador <code>dynamic</code> indica que o endereço foi atribuído dinamicamente, e <code>proto dhcp</code> na rota mostra que a rota padrão veio por DHCP. O endereço 192.168.17.27 e a máscara /20 são a configuração entregue; o gateway 192.168.25.1 é o próximo salto para fora da rede local.
             </p>
 
-            <h3 id="secao8">Erros comuns</h3>
-            <ul>
-                <li><strong>Achar que DHCP é seguro por padrão.</strong> Ele não criptografa nem autentica o cliente por si só; proteções como DHCP snooping e controle de acesso são outras camadas.</li>
-                <li><strong>Confundir DHCP com IP.</strong> DHCP distribui endereços e opções; o IP é o protocolo de endereçamento/roteamento.</li>
-                <li><strong>Esperar endereço fixo.</strong> Uma locação pode expirar; dispositivos críticos muitas vezes usam reserva ou IP fixo.</li>
-                <li><strong>Confundir DHCPv4 com DHCPv6.</strong> São versões diferentes, com mensagens e portas próprias; DHCPv6 não é apenas "DHCP para IPv6" em todos os detalhes.</li>
-                <li><strong>Ignorar escopo/relay.</strong> Sem escopo ou relay adequado, o cliente pode não receber oferta, mesmo com servidor configurado.</li>
-            </ul>
-
             <!-- [FUTURO: pratica] -->
 
-            <h3 id="secao9">Detalhes técnicos</h3>
+            <h3 id="secao8">Detalhes técnicos</h3>
             <p>
                 <strong>Mensagens:</strong> DHCPDISCOVER, DHCPOFFER, DHCPREQUEST, DHCPDECLINE, DHCPACK, DHCPNAK, DHCPRELEASE e DHCPINFORM. O cliente e o servidor usam UDP; no IPv4, as portas usuais são 67 e 68.
             </p>
@@ -165,6 +170,14 @@ default via 192.168.25.1 dev enp4s0 proto dhcp src 192.168.17.27 metric 100</cod
                 <strong>DHCPv6:</strong> há um protocolo paralelo para IPv6, com estados e mensagens próprios. Ele pode ser usado com/SLAAC e configuração manual, conforme a rede. O DHCPv4 descrito aqui não se aplica diretamente a IPv6.
             </p>
 
+            <h3 id="secao9">Comparação com protocolos relacionados</h3>
+            <ul>
+                <li><strong>DHCP e BOOTP:</strong> o BOOTP é o predecessor e servia para bootstrap de máquinas sem sistema de arquivos, com configuração mais fixa. O DHCP herda o formato e o relay, mas adiciona alocação dinâmica, locações e opções; os dois podem cooperar na mesma rede.</li>
+                <li><strong>DHCP e DNS:</strong> o DHCP pode entregar a lista de servidores DNS, mas não resolve nomes. O DNS usa esses servidores para transformar nomes em registros. Configurar um sem o outro é possível, mas a experiência do usuário fica incompleta.</li>
+                <li><strong>DHCP e configuração fixa:</strong> o endereço fixo evita dependência do servidor e é comum em servidores e equipamentos críticos; o DHCP escala melhor para muitos clientes e mudanças de rede. Reservas no DHCP tentam unir previsibilidade e gestão centralizada.</li>
+                <li><strong>DHCP e RARP:</strong> o RARP operava na camada de enlace, com um servidor por link e apenas endereço IP. O DHCP inclui opções e funciona com relay, mas é mais complexo e depende de mensagens UDP.</li>
+            </ul>
+
             <h3 id="secao10">Onde aprender e praticar</h3>
             <ul>
                 <li>MDN Web Docs. <em>DHCP</em> (glossary). Gratuito, em inglês, sem cadastro. Visão geral.</li>
@@ -173,7 +186,22 @@ default via 192.168.25.1 dev enp4s0 proto dhcp src 192.168.17.27 metric 100</cod
 
             <!-- [FUTURO: quiz] -->
 
-            <h3 id="secao11">Glossário</h3>
+            <h3 id="secao11">Conteúdo complementar</h3>
+            <p>
+                <strong>Vídeo:</strong> <em>DHCP Explained - Dynamic Host Configuration Protocol | DHCP DORA process</em> — TechTerms, inglês. <a href="https://www.youtube.com/watch?v=4pkDL1pgCgQ" target="_blank" rel="noopener">https://www.youtube.com/watch?v=4pkDL1pgCgQ</a>
+            </p>
+            <p>
+                <strong>Documentos oficiais:</strong> RFC 2131, <em>Dynamic Host Configuration Protocol</em> (RFC Editor); RFC 3315, <em>Dynamic Host Configuration Protocol for IPv6 (DHCPv6)</em> (RFC Editor).
+            </p>
+
+            <h3 id="secao12">Em diferentes plataformas</h3>
+            <ul>
+                <li><strong>Linux:</strong> <code>ip -4 addr show</code> e <code>ip route</code> mostram o endereço e a rota obtidos por DHCP; neste ambiente a saída inclui <code>dynamic</code> e <code>proto dhcp</code>.</li>
+                <li><strong>macOS:</strong> <code>ipconfig getpacket en0</code> mostra o pacote DHCP recebido na interface padrão; o nome da interface pode variar.</li>
+                <li><strong>Windows:</strong> <code>ipconfig /all</code> mostra o endereço, a máscara, o gateway e o servidor DNS obtidos por DHCP.</li>
+            </ul>
+
+            <h3 id="secao13">Glossário</h3>
             <ul>
                 <li><strong>DHCP:</strong> protocolo de configuração automática de rede.</li>
                 <li><strong>DORA:</strong> Discover, Offer, Request, Acknowledge.</li>
@@ -183,14 +211,16 @@ default via 192.168.25.1 dev enp4s0 proto dhcp src 192.168.17.27 metric 100</cod
                 <li><strong>DHCPv6:</strong> versão do DHCP para IPv6.</li>
             </ul>
 
-            <h3 id="secao12">Próximos passos</h3>
+            <h3 id="secao14">Próximos passos</h3>
             <ul>
                 <li><em>Em breve:</em> TLS, para entender criptografia em detalhe.</li>
             </ul>
 
-            <h3 id="secao13">Referências</h3>
+            <h3 id="secao15">Referências</h3>
             <ul>
                 <li>DROMS, R. <strong>Dynamic Host Configuration Protocol</strong>. RFC 2131, Internet Engineering Task Force, março de 1997. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc2131.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc2131.html</a>. Acesso em: 11 dez. 2026.</li>
+                <li>CRFT, B.; GILMORE, J. <strong>Bootstrap Protocol (BOOTP)</strong>. RFC 951, Internet Engineering Task Force, setembro de 1985. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc951.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc951.html</a>. Acesso em: 11 dez. 2026.</li>
+                <li>DROMS, R., et al. <strong>Dynamic Host Configuration Protocol for IPv6 (DHCPv6)</strong>. RFC 3315, Internet Engineering Task Force, julho de 2003. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc3315.html" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc3315.html</a>. Acesso em: 11 dez. 2026.</li>
             </ul>
 
             <p>Revisado em: PENDENTE DE REVISÃO</p>

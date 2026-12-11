@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="720" viewBox="0 0 1400 720">
+  <rect width="1400" height="720" fill="#ffffff"/>
+  <text x="50" y="62" font-family="DejaVu Sans, Arial, sans-serif" font-size="34" font-weight="bold" fill="#0f172a">DHCP: do BOOTP ao DHCPv6</text>
+  <text x="52" y="112" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#475569">Marcos da publicação e da evolução da configuração automática de rede.</text>
+  <line x1="100" y1="340" x2="1300" y2="340" stroke="#cbd5e1" stroke-width="4"/>
+
+  <g>
+    <circle cx="170" cy="340" r="22" fill="none" stroke="#93c5fd" stroke-width="2"/>
+    <circle cx="170" cy="340" r="16" fill="#2563eb" stroke="#ffffff" stroke-width="4"/>
+    <text x="170" y="347" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#ffffff">1</text>
+    <text x="170" y="282" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="bold" fill="#1d4ed8">1985</text>
+    <g font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#334155" text-anchor="middle">
+      <text x="170" y="392">O RFC 951 define</text>
+      <text x="170" y="416">o BOOTP, de Croft</text>
+      <text x="170" y="440">e Gilmore, para</text>
+      <text x="170" y="464">máquinas sem</text>
+      <text x="170" y="488">sistema de arquivos.</text>
+    </g>
+  </g>
+
+  <g>
+    <circle cx="530" cy="340" r="22" fill="none" stroke="#93c5fd" stroke-width="2"/>
+    <circle cx="530" cy="340" r="16" fill="#2563eb" stroke="#ffffff" stroke-width="4"/>
+    <text x="530" y="347" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#ffffff">2</text>
+    <text x="530" y="282" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="bold" fill="#1d4ed8">1993</text>
+    <g font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#334155" text-anchor="middle">
+      <text x="530" y="392">A primeira versão</text>
+      <text x="530" y="416">do DHCP aparece</text>
+      <text x="530" y="440">nos RFCs 1531</text>
+      <text x="530" y="464">e 1541.</text>
+    </g>
+  </g>
+
+  <g>
+    <circle cx="890" cy="340" r="22" fill="none" stroke="#93c5fd" stroke-width="2"/>
+    <circle cx="890" cy="340" r="16" fill="#2563eb" stroke="#ffffff" stroke-width="4"/>
+    <text x="890" y="347" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#ffffff">3</text>
+    <text x="890" y="282" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="bold" fill="#1d4ed8">1997</text>
+    <g font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#334155" text-anchor="middle">
+      <text x="890" y="392">O RFC 2131</text>
+      <text x="890" y="416">padroniza o DHCPv4,</text>
+      <text x="890" y="440">com alocação</text>
+      <text x="890" y="464">dinâmica, leases</text>
+      <text x="890" y="488">e opções.</text>
+    </g>
+  </g>
+
+  <g>
+    <circle cx="1250" cy="340" r="22" fill="none" stroke="#93c5fd" stroke-width="2"/>
+    <circle cx="1250" cy="340" r="16" fill="#2563eb" stroke="#ffffff" stroke-width="4"/>
+    <text x="1250" y="347" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#ffffff">4</text>
+    <text x="1250" y="282" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="bold" fill="#1d4ed8">2003</text>
+    <g font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#334155" text-anchor="middle">
+      <text x="1250" y="392">O RFC 3315</text>
+      <text x="1250" y="416">define o DHCPv6</text>
+      <text x="1250" y="440">para IPv6.</text>
+    </g>
+  </g>
+
+  <text x="50" y="690" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#64748b">Linha do tempo simplificada para esta página; as datas são de publicação dos documentos e versões.</text>
+</svg>
