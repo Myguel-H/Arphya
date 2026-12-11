@@ -1,0 +1,108 @@
+<!--
+id: estrutura
+titulo: Estrutura de conteudo
+categoria: estrutura
+nivel: iniciante
+tempo_min: 3
+publicado_em: 2026-12-11 12:30 -03
+pre_requisitos: []
+proximos: [http, https]
+tags: [estrutura, conteudo, protocolos]
+revisado_em: PENDENTE DE REVISAO
+-->
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estrutura de conteudo</title>
+    <link class="logo-title" rel="icon" href="/static/logohosthome.webp" type="img-icon">
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo-name">
+            <a href="/">
+                <img src="/static/arphya_logo.png" alt="Arphya">
+            </a>
+        </div>
+        <div class="header-actions">
+            <nav>
+                <ul class="menu">
+                    <li><a href="/">Início</a></li>
+                    <li><a href="/pages/publications.php">Publicações</a></li>
+                    <li><a href="/pages/timeline.php">Timeline</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="publi-content">
+        <p style="font-size:0.9rem; color:#6b7280; margin:0 0 18px;">
+            Publicado em 11/12/2026 às 12:30 (horário de Brasília) &middot; Nível: iniciante &middot; 3 min de leitura &middot; PENDENTE DE REVISÃO
+        </p>
+
+        <h1>Estrutura de conteúdo</h1>
+
+        <p style="font-size:1.15rem; line-height:1.7; color:#374151; margin:0 0 28px;">
+            Esta página lista o que já existe na pasta de conteúdo e o que ainda está por vir. Os links levam para as páginas publicadas; itens sem link estão marcados como "Em breve".
+        </p>
+
+        <div class="content">
+
+            <h2>Publicados</h2>
+            <ul>
+                <li><a href="conteudo/protocolos/http.php">HTTP</a> — pedido e resposta na web.</li>
+                <li><a href="conteudo/protocolos/https.php">HTTPS</a> — HTTP sobre TLS, com certificado e canal cifrado.</li>
+            </ul>
+
+            <h2>Em breve</h2>
+            <ul>
+                <li>IP — endereçamento e roteamento de pacotes.</li>
+                <li>TCP — entrega confiável e ordenada.</li>
+                <li>UDP — envio rápido sem garantia.</li>
+                <li>DNS — nomes para endereços IP.</li>
+                <li>DHCP — distribuição automática de endereços IP.</li>
+                <li>TLS — criptografia em detalhe (o HTTPS já usa TLS).</li>
+                <li>SSH — acesso remoto seguro.</li>
+                <li>SFTP — transferência de arquivos segura.</li>
+                <li>SMTP — envio de e-mail entre servidores.</li>
+                <li>IMAP — leitura e sincronização de e-mail no servidor.</li>
+                <li>POP3 — download de e-mail para o dispositivo local.</li>
+                <li>WebSockets — conexão aberta em tempo real.</li>
+                <li>NTP — sincronização de horário.</li>
+            </ul>
+
+            <h2>Como usar esta lista</h2>
+            <p>
+                Cada conteúdo será uma página dentro de conteudo/protocolos/ ou de outra pasta de conteúdo, conforme o assunto. Este arquivo funciona como um mapa inicial e será atualizado às medida que as páginas forem concluídas.
+            </p>
+
+            <h2>Referências</h2>
+            <p>
+                Esta página é um índice interno; não traz afirmações técnicas novas. As páginas linkadas têm suas próprias referências.
+            </p>
+
+            <p>Revisado em: PENDENTE DE REVISÃO</p>
+
+            <!-- [FUTURO: progresso] -->
+
+        </div>
+    </main>
+
+    <div class="footer-container">
+        <div class="container-about">
+            <h3>Arphya</h3>
+            <p>Conteúdo técnico gratuito e sem anúncios.</p>
+        </div>
+        <div>
+            <p>Publicado em 11/12/2026 às 12:30 (horário de Brasília).<br>PENDENTE DE REVISÃO</p>
+        </div>
+    </div>
+
+</body>
+
+</html>
